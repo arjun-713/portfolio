@@ -1,3 +1,5 @@
+import { ThemeToggle } from "@/components/theme-toggle";
+
 const roles = ["Full Stack Engineer", "AI Engineer", "DevOps Engineer"];
 
 const experience = [
@@ -87,9 +89,12 @@ export default function Home() {
           <a href="#skills">Skills</a>
           <a href="#contact">Contact</a>
         </nav>
-        <a className="resume-link" href="#">
-          Download Resume
-        </a>
+        <div className="top-actions">
+          <ThemeToggle />
+          <a className="resume-link" href="#">
+            Download Resume
+          </a>
+        </div>
       </header>
 
       <section className="hero" id="home">

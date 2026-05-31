@@ -18,6 +18,18 @@
   --display: "Jersey 15", var(--mono);
 }
 
+:root[data-theme="light"] {
+  --bg: #f3efe6;
+  --surface: #ebe4d8;
+  --code-bg: #ded5c7;
+  --ink: #111111;
+  --muted: #5d564e;
+  --faint: #8a8279;
+  --rule: rgba(17, 17, 17, 0.16);
+  --rule-strong: rgba(17, 17, 17, 0.3);
+  --accent: #111111;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -58,6 +70,10 @@ a {
   backdrop-filter: blur(14px);
 }
 
+:root[data-theme="light"] .topbar {
+  background: rgba(243, 239, 230, 0.92);
+}
+
 .brand,
 .hero-title,
 .section-title {
@@ -93,6 +109,44 @@ a {
 
 .resume-link {
   text-align: right;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  gap: 14px;
+}
+
+.theme-toggle {
+  display: inline-grid;
+  grid-template-columns: 18px auto;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--rule-strong);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  min-height: 34px;
+  padding: 0 10px;
+  text-transform: uppercase;
+}
+
+.theme-toggle span {
+  width: 18px;
+  height: 10px;
+  border: 1px solid var(--rule-strong);
+  background: var(--ink);
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+  border-color: var(--accent);
+  outline: none;
 }
 
 .hero,
@@ -360,6 +414,10 @@ a {
 
   .resume-link {
     text-align: left;
+  }
+
+  .top-actions {
+    justify-content: start;
   }
 
   .hero-side {
