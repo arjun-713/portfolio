@@ -1,21 +1,40 @@
-import { TerminalPanel } from "@/components/terminal-panel";
+const roles = ["Full Stack Engineer", "AI Engineer", "DevOps Engineer"];
 
-const roles = ["FULL STACK ENGINEER", "AI ENGINEER", "DEVOPS ENGINEER"];
+const experience = [
+  {
+    year: "2026",
+    title: "GSoC Contributor",
+    org: "Jenkins",
+    state: "Active",
+  },
+  {
+    year: "2024 - Present",
+    title: "Open Source Contributor",
+    org: "Multiple Repositories",
+    state: "Ongoing",
+  },
+  {
+    year: "2023 - Present",
+    title: "Personal Projects",
+    org: "AI + DevOps + Full Stack",
+    state: "Building",
+  },
+];
 
 const projects = [
   {
     index: "01",
-    name: "DEVDOCSAI",
+    name: "DevDocsAI",
     description:
       "A RAG chatbot that allows users to ask questions about any public repository documentation.",
-    tech: ["PYTHON", "LANGCHAIN", "RAG", "FASTAPI", "REACT", "POSTGRESQL"],
+    tech: ["Python", "LangChain", "RAG", "FastAPI", "React", "PostgreSQL"],
   },
   {
     index: "02",
-    name: "CRYPTOGUARD",
+    name: "CryptoGuard",
     description:
       "A cryptocurrency scam detection engine that analyzes wallet transactions and detects scams.",
-    tech: ["PYTHON", "ML", "FASTAPI", "POSTGRESQL", "DOCKER", "REACT"],
+    tech: ["Python", "Machine Learning", "FastAPI", "PostgreSQL", "Docker", "React"],
   },
 ];
 
@@ -47,272 +66,213 @@ const skillGroups = [
   },
 ];
 
+const stats = [
+  { label: "Roles", value: "03", width: "78%" },
+  { label: "Featured Projects", value: "02", width: "56%" },
+  { label: "Focus Areas", value: "04", width: "72%" },
+  { label: "Contact Channels", value: "04", width: "64%" },
+];
+
 export default function Home() {
   return (
-    <main className="site-shell">
-      <nav className="topbar">
-        <a className="brand" href="#hero">
+    <main className="page">
+      <header className="topbar">
+        <a className="brand" href="#home">
           arjun713
         </a>
-        <div className="nav-links">
+        <nav className="nav">
           <a href="#about">About Me</a>
+          <a href="#projects">Projects</a>
           <a href="#experience">Experience</a>
           <a href="#skills">Skills</a>
-          <a href="#projects">Projects</a>
-          <a className="cta-link" href="#contact">
-            Contact
-          </a>
-        </div>
-      </nav>
+          <a href="#contact">Contact</a>
+        </nav>
+        <a className="resume-link" href="#">
+          Download Resume
+        </a>
+      </header>
 
-      <section className="hero section-frame" id="hero">
-        <div className="hero-copy">
-          <p className="eyebrow">&gt; AI ENGINEER &amp; OPEN SOURCE BUILDER</p>
-          <h1 className="hero-title">
-            MALLIKARJUN
-            <span>GD_</span>
-          </h1>
-          <ol className="role-list">
-            {roles.map((role, index) => (
-              <li key={role}>
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                <strong>{role}</strong>
-              </li>
-            ))}
-          </ol>
-          <div className="hero-actions">
-            <a className="button-primary" href="#contact">
-              OPEN TO WORK
-            </a>
-            <a className="button-ghost" href="#">
-              DOWNLOAD RESUME
-            </a>
-          </div>
-          <p className="terminal-prompt">root@mallikarjun:~$ _</p>
-        </div>
-        <TerminalPanel />
-      </section>
-
-      <section className="section-frame section-grid" id="about">
-        <div>
-          <p className="section-kicker">01</p>
-          <h2 className="section-title">ABOUT ME_</h2>
-          <h3 className="section-headline">
-            I ENGINEER SYSTEMS THAT <span>THINK, LEARN,</span> AND SCALE.
-          </h3>
-          <p className="section-copy">
-            I&apos;m Mallikarjun GD, a 2nd year Computer Science and Design student at Dayananda
-            Sagar College of Engineering. I build AI-powered applications, developer tools, and
-            scalable cloud systems. Passionate about open-source and solving real-world problems
-            through code.
-          </p>
-
-          <div className="info-grid">
-            <article className="info-card">
-              <p className="card-label">EDUCATION</p>
-              <p>B.E. Computer Science and Design</p>
-              <p>2nd year</p>
-              <p>Dayananda Sagar College of Engineering</p>
-            </article>
-            <article className="info-card">
-              <p className="card-label">FOCUS AREAS</p>
-              <p>AI/ML Systems</p>
-              <p>DevOps</p>
-              <p>Full Stack Engineering</p>
-              <p>Open Source</p>
-            </article>
-            <article className="info-card">
-              <p className="card-label">LOCATION</p>
-              <p>India</p>
-              <p>Bangalore</p>
-              <p className="card-label top-space">TIMEZONE</p>
-              <p>IST (UTC +5:30)</p>
-            </article>
-          </div>
-        </div>
-
-        <div className="blueprint">
-          <div className="blueprint-node node-a">AI SYSTEMS</div>
-          <div className="blueprint-node node-b">CLOUD INFRA</div>
-          <div className="blueprint-node node-c">DATA PIPELINES</div>
-          <div className="blueprint-node node-d">USER INTERFACE</div>
-          <div className="brain-sketch" aria-hidden="true" />
-          <div className="blueprint-ring" />
-          <svg className="blueprint-lines" viewBox="0 0 420 320" aria-hidden="true">
-            <path d="M48 64 H180 V110 H250" />
-            <path d="M92 140 H200 V208 H330" />
-            <path d="M138 230 H290 V268 H360" />
-            <circle cx="180" cy="64" r="5" />
-            <circle cx="200" cy="140" r="5" />
-            <circle cx="290" cy="230" r="5" />
-          </svg>
-        </div>
-      </section>
-
-      <section className="section-frame" id="projects">
-        <div className="section-header">
+      <section className="hero" id="home">
+        <p className="meta-line">AI ENGINEER &middot; OPEN SOURCE BUILDER &middot; BANGALORE</p>
+        <div className="hero-grid">
           <div>
-            <p className="section-kicker">02</p>
-            <h2 className="section-title">FEATURED PROJECTS_</h2>
+            <p className="eyebrow">Repository Guidelines</p>
+            <h1 className="hero-title">Mallikarjun G D</h1>
+            <p className="hero-lede">
+              I&apos;m Mallikarjun GD, a 2nd year Computer Science and Design student at Dayananda
+              Sagar College of Engineering. I build AI-powered applications, developer tools, and
+              scalable cloud systems. Passionate about open-source and solving real-world problems
+              through code.
+            </p>
           </div>
-          <a className="section-link" href="#contact">
-            VIEW ALL PROJECTS
-          </a>
-        </div>
-        <div className="project-grid">
-          {projects.map((project) => (
-            <article className="project-card" key={project.name}>
-              <div className="project-topline">
-                <p className="project-index">{project.index}</p>
-                <span className="project-dot" />
-              </div>
-              <h3>{project.name}</h3>
-              <p>{project.description}</p>
-              <div className="project-preview" aria-hidden="true" />
-              <div className="tag-row">
-                {project.tech.map((tech) => (
-                  <span key={tech}>{tech}</span>
-                ))}
-              </div>
-              <a href="#contact">VIEW PROJECT</a>
-            </article>
-          ))}
+          <div className="hero-side">
+            <ol className="role-list">
+              {roles.map((role, index) => (
+                <li key={role}>
+                  <span>{String(index + 1).padStart(2, "0")}</span>
+                  <strong>{role}</strong>
+                </li>
+              ))}
+            </ol>
+            <div className="hero-actions">
+              <a href="#projects">Projects</a>
+              <a href="#contact">Contact</a>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="section-frame experience-grid" id="experience">
-        <div>
-          <p className="section-kicker">03</p>
-          <h2 className="section-title">EXPERIENCE_</h2>
-          <div className="experience-header">
+      <section className="section" id="about">
+        <div className="section-header">
+          <p className="section-label">About Me</p>
+          <p className="section-meta">B.E. Computer Science and Design &middot; 2nd year</p>
+        </div>
+        <div className="essay-grid">
+          <div>
+            <h2 className="section-title">I engineer systems that think, learn, and scale.</h2>
+            <p className="body-copy">
+              I build AI-powered applications, developer tools, and scalable cloud systems.
+              Passionate about open-source and solving real-world problems through code.
+            </p>
+          </div>
+          <div className="detail-stack">
             <div>
-              <h3 className="experience-title">GSoC 2026 @ JENKINS</h3>
-              <p className="section-copy">
-                Selected as a Google Summer of Code 2026 contributor for the Jenkins community,
-                working on AI-powered developer tooling and plugin ecosystem intelligence.
-              </p>
+              <p className="detail-label">Education</p>
+              <p>Dayananda Sagar College of Engineering</p>
             </div>
-            <div className="experience-mark">
-              <span className="jenkins-orbit" />
-              <strong>Jenkins</strong>
+            <div>
+              <p className="detail-label">Focus Areas</p>
+              <p>AI/ML Systems &middot; DevOps &middot; Full Stack Engineering &middot; Open Source</p>
             </div>
-          </div>
-
-          <div className="timeline">
-            <div className="timeline-line" />
-            <div className="timeline-point">
-              <span>2026</span>
-              <strong>GSoC Contributor</strong>
-              <small>Jenkins</small>
-              <em>ACTIVE</em>
-            </div>
-            <div className="timeline-point">
-              <span>2024 - Present</span>
-              <strong>Open Source Contributor</strong>
-              <small>Multiple repositories</small>
-              <em>ONGOING</em>
-            </div>
-            <div className="timeline-point">
-              <span>2023 - Present</span>
-              <strong>Personal Projects</strong>
-              <small>AI + DevOps + Full Stack</small>
-              <em>BUILDING</em>
+            <div>
+              <p className="detail-label">Location</p>
+              <p>India &middot; Bangalore &middot; IST (UTC +5:30)</p>
             </div>
           </div>
         </div>
-        <TerminalPanel variant="career" />
       </section>
 
-      <section className="section-frame" id="skills">
+      <section className="section" aria-labelledby="current-progress">
         <div className="section-header">
-          <div>
-            <p className="section-kicker">04</p>
-            <h2 className="section-title">TECH STACK_</h2>
-          </div>
-          <p className="section-note">ALWAYS EXPLORING. ALWAYS BUILDING.</p>
+          <p className="section-label" id="current-progress">
+            Current Progress
+          </p>
+          <p className="section-meta">Portfolio snapshot</p>
         </div>
-        <div className="skills-grid">
-          {skillGroups.map((group) => (
-            <article className="skill-card" key={group.title}>
-              <p className="card-label">{group.title}</p>
-              <ul>
-                {group.items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
+        <div className="stats-list">
+          {stats.map((stat) => (
+            <div className="stat-row" key={stat.label}>
+              <div className="stat-copy">
+                <span>{stat.label}</span>
+                <strong>{stat.value}</strong>
+              </div>
+              <div className="stat-bar">
+                <span style={{ width: stat.width }} />
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="section" id="projects">
+        <div className="section-header">
+          <p className="section-label">Projects</p>
+          <p className="section-meta">Featured Projects</p>
+        </div>
+        <div className="list-block">
+          {projects.map((project) => (
+            <article className="list-item" key={project.name}>
+              <div className="list-prefix">{project.index}</div>
+              <div className="list-content">
+                <h3>{project.name}</h3>
+                <p>{project.description}</p>
+                <p className="inline-meta">{project.tech.join(" · ")}</p>
+              </div>
             </article>
           ))}
         </div>
-        <div className="skills-meter">
-          <span />
+      </section>
+
+      <section className="section" id="experience">
+        <div className="section-header">
+          <p className="section-label">Experience</p>
+          <p className="section-meta">GSoC 2026 @ Jenkins</p>
+        </div>
+        <p className="body-copy section-intro">
+          Selected as a Google Summer of Code 2026 contributor for the Jenkins community, working
+          on AI-powered developer tooling and plugin ecosystem intelligence.
+        </p>
+        <div className="list-block">
+          {experience.map((item) => (
+            <article className="list-item" key={`${item.year}-${item.title}`}>
+              <div className="list-prefix">{item.year}</div>
+              <div className="list-content">
+                <h3>{item.title}</h3>
+                <p>{item.org}</p>
+                <p className="inline-meta">{item.state}</p>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
-      <section className="section-frame contact-grid" id="contact">
-        <div>
-          <p className="section-kicker">05</p>
-          <h2 className="section-title">LET&apos;S BUILD SOMETHING USEFUL_</h2>
-          <p className="section-copy">
-            Open to AI Engineering and MLOps internship opportunities, open-source
-            collaborations, and practical developer tooling work.
-          </p>
-          <ul className="contact-list">
-            <li>mallikarjungd.dn@gmail.com</li>
-            <li>linkedin.com/in/mallikarjungd</li>
-            <li>github.com/arjun-713</li>
-            <li>Bengaluru, India</li>
-          </ul>
+      <section className="section" id="skills">
+        <div className="section-header">
+          <p className="section-label">Skills</p>
+          <p className="section-meta">Tech Stack</p>
         </div>
+        <div className="accordion-list">
+          {skillGroups.map((group) => (
+            <details className="accordion" key={group.title} open={group.title === "AI / RAG"}>
+              <summary>
+                <span>{group.title}</span>
+                <span>{String(group.items.length).padStart(2, "0")}</span>
+              </summary>
+              <div className="accordion-panel">
+                <p>{group.items.join(" · ")}</p>
+              </div>
+            </details>
+          ))}
+        </div>
+      </section>
 
-        <form className="contact-card">
-          <p className="card-label">DROP A MESSAGE</p>
-          <label>
-            Name
-            <input placeholder="Your name" type="text" />
-          </label>
-          <label>
-            Email
-            <input placeholder="you@example.com" type="email" />
-          </label>
-          <label>
-            Message
-            <textarea placeholder="Your message..." rows={5} />
-          </label>
-          <button type="button">SEND MESSAGE</button>
-        </form>
-        <div className="contact-orbit" aria-hidden="true" />
+      <section className="section contact-section" id="contact">
+        <div className="section-header">
+          <p className="section-label">Contact</p>
+          <p className="section-meta">Let&apos;s Build Something Useful.</p>
+        </div>
+        <div className="essay-grid">
+          <div>
+            <h2 className="section-title">Open to practical AI engineering and open-source work.</h2>
+            <p className="body-copy">
+              Open to AI Engineering and MLOps internship opportunities, open-source
+              collaborations, and practical developer tooling work.
+            </p>
+          </div>
+          <div className="detail-stack">
+            <div>
+              <p className="detail-label">Email</p>
+              <p>mallikarjungd.dn@gmail.com</p>
+            </div>
+            <div>
+              <p className="detail-label">LinkedIn</p>
+              <p>linkedin.com/in/mallikarjungd</p>
+            </div>
+            <div>
+              <p className="detail-label">GitHub</p>
+              <p>github.com/arjun-713</p>
+            </div>
+            <div>
+              <p className="detail-label">Location</p>
+              <p>Bengaluru, India</p>
+            </div>
+          </div>
+        </div>
       </section>
 
       <footer className="footer">
-        <div>
-          <p className="footer-brand">arjun713</p>
-          <p>
-            Building RAG systems, LLM evaluation pipelines, and developer tools for real-world
-            engineering workflows.
-          </p>
-        </div>
-        <div className="footer-columns">
-          <div>
-            <p className="card-label">NAVIGATION</p>
-            <a href="#about">About</a>
-            <a href="#experience">Experience</a>
-            <a href="#projects">Projects</a>
-            <a href="#contact">Contact</a>
-          </div>
-          <div>
-            <p className="card-label">CONNECT</p>
-            <a href="https://github.com/arjun-713">GitHub</a>
-            <a href="https://linkedin.com/in/mallikarjungd">LinkedIn</a>
-            <a href="mailto:mallikarjungd.dn@gmail.com">Email</a>
-          </div>
-          <div className="footer-terminal">
-            <p>&gt; stay_hungry</p>
-            <p>&gt; keep_building</p>
-            <p>&gt; make_impact</p>
-            <p>&gt; repeat</p>
-          </div>
-        </div>
-        <p className="footer-bottom">© 2026 Arjun. Built with Next.js and deployed for focus.</p>
+        <p>AI Engineering &middot; RAG Systems &middot; DevOps Tooling &middot; Open Source</p>
+        <p>© 2026 Arjun. All rights reserved.</p>
       </footer>
     </main>
   );
