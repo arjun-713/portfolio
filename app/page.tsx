@@ -184,11 +184,19 @@ export default function Home() {
         <div>
           <p className="section-kicker">03</p>
           <h2 className="section-title">EXPERIENCE_</h2>
-          <h3 className="experience-title">GSoC 2026 @ JENKINS</h3>
-          <p className="section-copy">
-            Selected as a Google Summer of Code 2026 contributor for the Jenkins community,
-            working on AI-powered developer tooling and plugin ecosystem intelligence.
-          </p>
+          <div className="experience-header">
+            <div>
+              <h3 className="experience-title">GSoC 2026 @ JENKINS</h3>
+              <p className="section-copy">
+                Selected as a Google Summer of Code 2026 contributor for the Jenkins community,
+                working on AI-powered developer tooling and plugin ecosystem intelligence.
+              </p>
+            </div>
+            <div className="experience-mark">
+              <span className="jenkins-orbit" />
+              <strong>Jenkins</strong>
+            </div>
+          </div>
 
           <div className="timeline">
             <div className="timeline-line" />
@@ -235,6 +243,9 @@ export default function Home() {
             </article>
           ))}
         </div>
+        <div className="skills-meter">
+          <span />
+        </div>
       </section>
 
       <section className="section-frame contact-grid" id="contact">
@@ -269,6 +280,7 @@ export default function Home() {
           </label>
           <button type="button">SEND MESSAGE</button>
         </form>
+        <div className="contact-orbit" aria-hidden="true" />
       </section>
 
       <footer className="footer">
@@ -292,6 +304,12 @@ export default function Home() {
             <a href="https://github.com/arjun-713">GitHub</a>
             <a href="https://linkedin.com/in/mallikarjungd">LinkedIn</a>
             <a href="mailto:mallikarjungd.dn@gmail.com">Email</a>
+          </div>
+          <div className="footer-terminal">
+            <p>&gt; stay_hungry</p>
+            <p>&gt; keep_building</p>
+            <p>&gt; make_impact</p>
+            <p>&gt; repeat</p>
           </div>
         </div>
         <p className="footer-bottom">© 2026 Arjun. Built with Next.js and deployed for focus.</p>

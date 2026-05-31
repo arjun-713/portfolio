@@ -469,6 +469,44 @@ textarea {
   color: var(--accent);
 }
 
+.experience-header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.experience-mark {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.65);
+  min-width: 180px;
+}
+
+.jenkins-orbit {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+}
+
+.jenkins-orbit::before,
+.jenkins-orbit::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(0, 102, 255, 0.34);
+  border-radius: 999px;
+}
+
+.jenkins-orbit::after {
+  inset: 14px;
+}
+
 .timeline {
   position: relative;
   display: grid;
@@ -525,6 +563,20 @@ textarea {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
+.skills-meter {
+  margin-top: 24px;
+  height: 8px;
+  border: 1px solid var(--border);
+  background: rgba(17, 17, 17, 0.06);
+}
+
+.skills-meter span {
+  display: block;
+  width: 82%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), rgba(0, 102, 255, 0.4));
+}
+
 .skill-card ul {
   list-style: none;
   padding: 0;
@@ -552,6 +604,7 @@ textarea {
   display: grid;
   gap: 16px;
   align-content: start;
+  z-index: 1;
 }
 
 .contact-card label {
@@ -584,9 +637,38 @@ textarea {
   color: #f0ede6;
 }
 
+.contact-grid {
+  position: relative;
+}
+
+.contact-orbit {
+  position: absolute;
+  right: 40px;
+  bottom: 48px;
+  width: 180px;
+  height: 180px;
+  border: 1px solid rgba(0, 102, 255, 0.24);
+  border-radius: 999px;
+  transform: rotateX(68deg) rotateZ(24deg);
+  opacity: 0.9;
+}
+
+.contact-orbit::before,
+.contact-orbit::after {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  border: 1px solid rgba(0, 102, 255, 0.18);
+  border-radius: inherit;
+}
+
+.contact-orbit::after {
+  inset: 36px;
+}
+
 .footer-columns {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
 }
 
@@ -594,6 +676,18 @@ textarea {
   display: block;
   margin-top: 10px;
   color: var(--muted);
+}
+
+.footer-terminal {
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.02);
+  font-family: var(--font-code), monospace;
+}
+
+.footer-terminal p {
+  margin: 0 0 10px;
+  color: var(--accent);
 }
 
 .footer-bottom {
@@ -614,6 +708,14 @@ textarea {
   .info-grid,
   .timeline {
     grid-template-columns: 1fr;
+  }
+
+  .experience-header {
+    flex-direction: column;
+  }
+
+  .contact-orbit {
+    display: none;
   }
 
   .site-shell {
