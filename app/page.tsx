@@ -96,8 +96,11 @@ export default function Home() {
         <p className="meta-line">AI ENGINEER &middot; OPEN SOURCE BUILDER &middot; BANGALORE</p>
         <div className="hero-grid">
           <div>
-            <p className="eyebrow">Repository Guidelines</p>
-            <h1 className="hero-title">Mallikarjun G D</h1>
+            <p className="eyebrow">AI Engineer & Open Source Builder</p>
+            <h1 className="hero-title">
+              Mallikarjun
+              <span>G D</span>
+            </h1>
             <p className="hero-lede">
               I&apos;m Mallikarjun GD, a 2nd year Computer Science and Design student at Dayananda
               Sagar College of Engineering. I build AI-powered applications, developer tools, and
@@ -152,7 +155,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="current-progress">
+      <section className="section progress-section" aria-labelledby="current-progress">
         <div className="section-header">
           <p className="section-label" id="current-progress">
             Current Progress
@@ -174,7 +177,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section" id="projects">
+      <section className="section section-wide" id="projects">
         <div className="section-header">
           <p className="section-label">Projects</p>
           <p className="section-meta">Featured Projects</p>
@@ -193,7 +196,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section" id="experience">
+      <section className="section section-wide" id="experience">
         <div className="section-header">
           <p className="section-label">Experience</p>
           <p className="section-meta">GSoC 2026 @ Jenkins</p>
