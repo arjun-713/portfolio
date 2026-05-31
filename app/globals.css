@@ -1,13 +1,15 @@
+@import url("https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=JetBrains+Mono:wght@300;400;500;700&family=Jersey+10&display=swap");
+
 :root {
-  --bg: #0a0a0a;
-  --surface: #111111;
-  --card: #151515;
+  --bg: #f4f1eb;
+  --surface: rgba(255, 252, 245, 0.84);
+  --card: #fbf9f4;
   --code: #0d0d0d;
-  --text: #f0ede6;
-  --muted: #8c8b84;
-  --dim: #4b4a45;
-  --border: #21211f;
-  --border-strong: #353531;
+  --text: #111111;
+  --muted: #47433f;
+  --dim: #7e786f;
+  --border: rgba(17, 17, 17, 0.16);
+  --border-strong: rgba(17, 17, 17, 0.34);
   --accent: #0066ff;
   --accent-glow: rgba(0, 102, 255, 0.16);
   --green: #00ff88;
@@ -24,10 +26,11 @@ html {
 body {
   margin: 0;
   background:
-    linear-gradient(var(--border) 1px, transparent 1px),
-    linear-gradient(90deg, var(--border) 1px, transparent 1px),
+    radial-gradient(circle at top center, rgba(0, 102, 255, 0.07), transparent 22%),
+    linear-gradient(rgba(17, 17, 17, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(17, 17, 17, 0.05) 1px, transparent 1px),
     var(--bg);
-  background-size: 48px 48px, 48px 48px, auto;
+  background-size: auto, 48px 48px, 48px 48px, auto;
   color: var(--text);
   font-family: var(--font-mono), monospace;
 }
@@ -59,7 +62,7 @@ textarea {
   gap: 24px;
   padding: 16px 20px;
   border: 1px solid var(--border);
-  background: rgba(10, 10, 10, 0.92);
+  background: rgba(244, 241, 235, 0.92);
   backdrop-filter: blur(8px);
 }
 
@@ -110,7 +113,7 @@ textarea {
   position: relative;
   margin-top: 20px;
   border: 1px solid var(--border);
-  background: rgba(17, 17, 17, 0.72);
+  background: var(--surface);
 }
 
 .section-frame::before,
@@ -295,10 +298,6 @@ textarea {
   color: var(--green);
 }
 
-.terminal-body p:has(> *) {
-  color: var(--text);
-}
-
 .terminal-body p:first-child,
 .terminal-body p:nth-child(6) {
   color: var(--muted);
@@ -342,16 +341,38 @@ textarea {
   min-height: 520px;
   border: 1px dashed rgba(0, 102, 255, 0.24);
   background:
-    radial-gradient(circle at center, rgba(0, 102, 255, 0.08), transparent 55%),
-    rgba(10, 10, 10, 0.6);
+    linear-gradient(rgba(0, 102, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 102, 255, 0.08) 1px, transparent 1px),
+    rgba(255, 255, 255, 0.55);
+  background-size: 24px 24px, 24px 24px, auto;
 }
 
 .blueprint-ring {
   position: absolute;
   inset: 18% 22%;
-  border: 1px solid rgba(0, 102, 255, 0.4);
+  border: 1px solid rgba(0, 102, 255, 0.2);
   border-radius: 50%;
-  box-shadow: 0 0 48px rgba(0, 102, 255, 0.1);
+}
+
+.brain-sketch {
+  position: absolute;
+  inset: 14% 18%;
+  border: 2px solid rgba(0, 102, 255, 0.22);
+  border-radius: 43% 57% 54% 46% / 42% 44% 56% 58%;
+  opacity: 0.9;
+}
+
+.brain-sketch::before,
+.brain-sketch::after {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border: 1px solid rgba(0, 102, 255, 0.24);
+  border-radius: inherit;
+}
+
+.brain-sketch::after {
+  inset: 22% 34% 18% 28%;
 }
 
 .blueprint-node {
@@ -402,6 +423,30 @@ textarea {
   font-family: var(--font-display), monospace;
   font-size: 2rem;
   letter-spacing: 0.04em;
+}
+
+.project-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.project-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 0 5px rgba(0, 102, 255, 0.12);
+}
+
+.project-preview {
+  margin-top: 18px;
+  min-height: 180px;
+  border: 1px solid var(--border-strong);
+  background:
+    radial-gradient(circle at top left, rgba(0, 102, 255, 0.16), transparent 24%),
+    linear-gradient(rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0)),
+    #101010;
 }
 
 .tag-row {
@@ -520,7 +565,7 @@ textarea {
 .contact-card textarea {
   width: 100%;
   border: 1px solid var(--border);
-  background: #0b0b0b;
+  background: rgba(255, 255, 255, 0.7);
   color: var(--text);
   padding: 12px 14px;
   resize: vertical;
@@ -535,6 +580,8 @@ textarea {
 .footer {
   grid-template-columns: 1.3fr 1fr;
   align-items: start;
+  background: #090909;
+  color: #f0ede6;
 }
 
 .footer-columns {

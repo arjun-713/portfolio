@@ -80,10 +80,6 @@ export default function Home() {
               </li>
             ))}
           </ol>
-          <p className="hero-summary">
-            Building AI-powered applications, developer tools, and scalable cloud systems for
-            the open-source ecosystem.
-          </p>
           <div className="hero-actions">
             <a className="button-primary" href="#contact">
               OPEN TO WORK
@@ -140,6 +136,7 @@ export default function Home() {
           <div className="blueprint-node node-b">CLOUD INFRA</div>
           <div className="blueprint-node node-c">DATA PIPELINES</div>
           <div className="blueprint-node node-d">USER INTERFACE</div>
+          <div className="brain-sketch" aria-hidden="true" />
           <div className="blueprint-ring" />
           <svg className="blueprint-lines" viewBox="0 0 420 320" aria-hidden="true">
             <path d="M48 64 H180 V110 H250" />
@@ -165,9 +162,13 @@ export default function Home() {
         <div className="project-grid">
           {projects.map((project) => (
             <article className="project-card" key={project.name}>
-              <p className="project-index">{project.index}</p>
+              <div className="project-topline">
+                <p className="project-index">{project.index}</p>
+                <span className="project-dot" />
+              </div>
               <h3>{project.name}</h3>
               <p>{project.description}</p>
+              <div className="project-preview" aria-hidden="true" />
               <div className="tag-row">
                 {project.tech.map((tech) => (
                   <span key={tech}>{tech}</span>
