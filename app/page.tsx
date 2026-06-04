@@ -1,4 +1,5 @@
 import { ThemeToggle } from "@/components/theme-toggle";
+import { projects } from "@/data/projects";
 
 const roles = ["Full Stack Engineer", "AI Engineer", "DevOps Engineer"];
 
@@ -20,23 +21,6 @@ const experience = [
     title: "Personal Projects",
     org: "AI + DevOps + Full Stack",
     state: "Building",
-  },
-];
-
-const projects = [
-  {
-    index: "01",
-    name: "DevDocsAI",
-    description:
-      "A RAG chatbot that allows users to ask questions about any public repository documentation.",
-    tech: ["Python", "LangChain", "RAG", "FastAPI", "React", "PostgreSQL"],
-  },
-  {
-    index: "02",
-    name: "CryptoGuard",
-    description:
-      "A cryptocurrency scam detection engine that analyzes wallet transactions and detects scams.",
-    tech: ["Python", "Machine Learning", "FastAPI", "PostgreSQL", "Docker", "React"],
   },
 ];
 
@@ -68,11 +52,33 @@ const skillGroups = [
   },
 ];
 
-const stats = [
-  { label: "Roles", value: "03", width: "78%" },
-  { label: "Featured Projects", value: "02", width: "56%" },
-  { label: "Focus Areas", value: "04", width: "72%" },
-  { label: "Contact Channels", value: "04", width: "64%" },
+const pinnedProjects = projects.filter((project) => project.pinned).slice(0, 2);
+
+const contactLinks = [
+  {
+    href: "mailto:mallikarjungd.dn@gmail.com",
+    iconUrl: "https://api.iconify.design/pixelarticons/mail.svg",
+    label: "Email",
+    value: "mallikarjungd.dn@gmail.com",
+  },
+  {
+    href: "https://github.com/arjun-713",
+    iconUrl: "https://api.iconify.design/pixelarticons/github.svg",
+    label: "GitHub",
+    value: "github.com/arjun-713",
+  },
+  {
+    href: "https://linkedin.com/in/mallikarjungd",
+    iconUrl: "/icons/linkedin-pixel.svg",
+    label: "LinkedIn",
+    value: "linkedin.com/in/mallikarjungd",
+  },
+  {
+    href: "https://twitter.com/arjun713",
+    iconUrl: "https://api.iconify.design/pixelarticons/message-text.svg",
+    label: "Twitter",
+    value: "@arjun713",
+  },
 ];
 
 export default function Home() {
@@ -83,37 +89,35 @@ export default function Home() {
           arjun713
         </a>
         <nav className="nav">
-          <a href="#about">About Me</a>
-          <a href="#projects">Projects</a>
-          <a href="#experience">Experience</a>
-          <a href="#skills">Skills</a>
-          <a href="#contact">Contact</a>
+          <a href="#about">
+            <span>About Me</span>
+          </a>
+          <a href="#projects">
+            <span>Projects</span>
+          </a>
+          <a href="#experience">
+            <span>Experience</span>
+          </a>
+          <a href="#skills">
+            <span>Skills</span>
+          </a>
+          <a href="#contact">
+            <span>Contact</span>
+          </a>
         </nav>
         <div className="top-actions">
           <ThemeToggle />
-          <a className="resume-link" href="#">
-            Download Resume
-          </a>
         </div>
       </header>
 
       <section className="hero" id="home">
-        <p className="meta-line">AI ENGINEER &middot; OPEN SOURCE BUILDER &middot; BANGALORE</p>
         <div className="hero-grid">
-          <div>
-            <p className="eyebrow">AI Engineer & Open Source Builder</p>
+          <div className="hero-copy">
+            <p className="meta-line">2nd year CSD student &middot; DSCE</p>
             <h1 className="hero-title">
               Mallikarjun
               <span>G D</span>
             </h1>
-            <p className="hero-lede">
-              I&apos;m Mallikarjun GD, a 2nd year Computer Science and Design student at Dayananda
-              Sagar College of Engineering. I build AI-powered applications, developer tools, and
-              scalable cloud systems. Passionate about open-source and solving real-world problems
-              through code.
-            </p>
-          </div>
-          <div className="hero-side">
             <ol className="role-list">
               {roles.map((role, index) => (
                 <li key={role}>
@@ -122,82 +126,82 @@ export default function Home() {
                 </li>
               ))}
             </ol>
+            <p className="hero-lede">
+              I build AI-powered applications, developer tools, and scalable cloud systems with a
+              practical open-source focus.
+            </p>
             <div className="hero-actions">
-              <a href="#projects">Projects</a>
-              <a href="#contact">Contact</a>
+              <a className="cta-button cta-secondary" href="#projects">
+                View Projects
+              </a>
+              <a className="cta-button cta-primary" href="#">
+                Download Resume
+              </a>
             </div>
           </div>
+          <div className="hero-empty" aria-hidden="true" />
         </div>
       </section>
 
       <section className="section" id="about">
         <div className="section-header">
           <p className="section-label">About Me</p>
-          <p className="section-meta">B.E. Computer Science and Design &middot; 2nd year</p>
+          <p className="section-meta">B.E. Computer Science and Design &middot; 2nd year &middot; 8.56 CGPA</p>
         </div>
         <div className="essay-grid">
           <div>
-            <h2 className="section-title">I engineer systems that think, learn, and scale.</h2>
+            <h2 className="section-title">Building practical AI systems and developer tools.</h2>
             <p className="body-copy">
-              I build AI-powered applications, developer tools, and scalable cloud systems.
-              Passionate about open-source and solving real-world problems through code.
+              I focus on AI applications, RAG workflows, DevOps automation, and full-stack products
+              that solve clear engineering problems.
             </p>
           </div>
           <div className="detail-stack">
             <div>
               <p className="detail-label">Education</p>
-              <p>Dayananda Sagar College of Engineering</p>
+              <p>Dayananda Sagar College of Engineering &middot; 8.56 CGPA</p>
             </div>
             <div>
               <p className="detail-label">Focus Areas</p>
-              <p>AI/ML Systems &middot; DevOps &middot; Full Stack Engineering &middot; Open Source</p>
+              <p>RAG systems &middot; DevOps tooling &middot; Full-stack engineering &middot; Open source</p>
             </div>
             <div>
               <p className="detail-label">Location</p>
-              <p>India &middot; Bangalore &middot; IST (UTC +5:30)</p>
+              <p>Bengaluru, India &middot; IST (UTC +5:30)</p>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section className="section progress-section" aria-labelledby="current-progress">
-        <div className="section-header">
-          <p className="section-label" id="current-progress">
-            Current Progress
-          </p>
-          <p className="section-meta">Portfolio snapshot</p>
-        </div>
-        <div className="stats-list">
-          {stats.map((stat) => (
-            <div className="stat-row" key={stat.label}>
-              <div className="stat-copy">
-                <span>{stat.label}</span>
-                <strong>{stat.value}</strong>
-              </div>
-              <div className="stat-bar">
-                <span style={{ width: stat.width }} />
-              </div>
-            </div>
-          ))}
         </div>
       </section>
 
       <section className="section section-wide" id="projects">
         <div className="section-header">
           <p className="section-label">Projects</p>
-          <p className="section-meta">Featured Projects</p>
+          <p className="section-meta">Pinned builds with preview thumbnails</p>
         </div>
-        <div className="list-block">
-          {projects.map((project) => (
-            <article className="list-item" key={project.name}>
-              <div className="list-prefix">{project.index}</div>
-              <div className="list-content">
+        <div className="pinned-projects">
+          {pinnedProjects.map((project) => (
+            <article className="project-card pinned-project" key={project.name}>
+              <div className={`project-thumb ${project.previewClass}`} aria-hidden="true">
+                <span />
+                <span />
+                <span />
+                <span />
+              </div>
+              <div className="project-card-copy">
+                <p className="inline-meta">
+                  {project.index} &middot; {project.status}
+                </p>
                 <h3>{project.name}</h3>
                 <p>{project.description}</p>
                 <p className="inline-meta">{project.tech.join(" · ")}</p>
               </div>
             </article>
           ))}
+        </div>
+        <div className="section-actions">
+          <a className="cta-button cta-secondary" href="/projects">
+            View More Projects
+          </a>
         </div>
       </section>
 
@@ -247,34 +251,57 @@ export default function Home() {
       <section className="section contact-section" id="contact">
         <div className="section-header">
           <p className="section-label">Contact</p>
-          <p className="section-meta">Let&apos;s Build Something Useful.</p>
+          <p className="section-meta">Work requests and collaboration notes</p>
         </div>
-        <div className="essay-grid">
+        <div className="contact-grid">
           <div>
-            <h2 className="section-title">Open to practical AI engineering and open-source work.</h2>
+            <h2 className="section-title">Send a practical work request.</h2>
             <p className="body-copy">
-              Open to AI Engineering and MLOps internship opportunities, open-source
-              collaborations, and practical developer tooling work.
+              Available for AI engineering, MLOps internships, open-source collaboration, and
+              developer tooling work.
             </p>
+            <div className="contact-link-grid">
+              {contactLinks.map((link) => (
+                <a
+                  className="contact-link"
+                  href={link.href}
+                  key={link.label}
+                  rel="noreferrer"
+                  target="_blank"
+                >
+                  <span className="pixel-icon-box">
+                    <img alt="" className="pixel-social-icon" src={link.iconUrl} />
+                  </span>
+                  <span>
+                    <span className="detail-label">{link.label}</span>
+                    <span>{link.value}</span>
+                  </span>
+                </a>
+              ))}
+            </div>
           </div>
-          <div className="detail-stack">
-            <div>
-              <p className="detail-label">Email</p>
-              <p>mallikarjungd.dn@gmail.com</p>
-            </div>
-            <div>
-              <p className="detail-label">LinkedIn</p>
-              <p>linkedin.com/in/mallikarjungd</p>
-            </div>
-            <div>
-              <p className="detail-label">GitHub</p>
-              <p>github.com/arjun-713</p>
-            </div>
-            <div>
-              <p className="detail-label">Location</p>
-              <p>Bengaluru, India</p>
-            </div>
-          </div>
+          <form
+            action="mailto:mallikarjungd.dn@gmail.com"
+            className="work-request-form"
+            encType="text/plain"
+            method="post"
+          >
+            <label>
+              <span>Name</span>
+              <input name="name" placeholder="Your name" required type="text" />
+            </label>
+            <label>
+              <span>Email</span>
+              <input name="email" placeholder="you@example.com" required type="email" />
+            </label>
+            <label>
+              <span>Work request</span>
+              <textarea name="request" placeholder="Project scope, timeline, and context" required />
+            </label>
+            <button className="cta-button cta-primary" type="submit">
+              Send Request
+            </button>
+          </form>
         </div>
       </section>
 

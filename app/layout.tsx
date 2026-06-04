@@ -6,6 +6,22 @@ export const metadata: Metadata = {
   title: "Mallikarjun G D | AI Engineer",
   description:
     "Developer portfolio for Mallikarjun G D focused on AI systems, open source, and developer tooling.",
+  keywords: [
+    "Mallikarjun G D",
+    "AI Engineer",
+    "RAG systems",
+    "DevOps engineer",
+    "Full Stack Engineer",
+    "Open Source Developer",
+    "Bengaluru AI engineer",
+  ],
+  openGraph: {
+    description:
+      "Developer portfolio for Mallikarjun G D focused on AI systems, open source, and developer tooling.",
+    siteName: "arjun713",
+    title: "Mallikarjun G D | AI Engineer",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
