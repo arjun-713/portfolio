@@ -1,80 +1,32 @@
 import type { Metadata } from "next";
 
-import { ThemeToggle } from "@/components/theme-toggle";
+import { SiteHeader } from "@/components/site-header";
 
 export const metadata: Metadata = {
-  title: "AI Engineering, RAG, DevOps | Mallikarjun G D",
-  description:
-    "Mallikarjun G D builds AI applications, RAG systems, DevOps automation, and full-stack developer tools.",
+  title: "Technical Skills | Mallikarjun G D",
+  description: "Technical skills used by Mallikarjun G D across RAG, AI evaluation, backend engineering, frontend development, databases, Docker, Linux, and CI/CD.",
 };
 
 const capabilities = [
-  {
-    title: "AI Applications",
-    copy: "Applied AI products with retrieval, evaluation, and clear product workflows.",
-  },
-  {
-    title: "RAG Systems",
-    copy: "Repository-aware retrieval pipelines, grounded answer generation, and practical eval loops.",
-  },
-  {
-    title: "DevOps Tooling",
-    copy: "Automation around CI, GitHub Actions, containerized services, and open-source maintenance.",
-  },
-  {
-    title: "Full-Stack Builds",
-    copy: "React and Next.js interfaces backed by Python, FastAPI, PostgreSQL, and deployment-ready systems.",
-  },
+  { number: "01", title: "Retrieval & evaluation", detail: "RAG pipelines, hybrid search, reranking, GraphRAG, embeddings, FAISS, ChromaDB, DeepEval, LLM-as-judge." },
+  { number: "02", title: "Backend & data", detail: "Python, FastAPI, REST APIs, asynchronous services, PostgreSQL, data processing, model and provider integration." },
+  { number: "03", title: "Frontend", detail: "React, Next.js, TypeScript, streamed responses, responsive interfaces, and developer-facing product workflows." },
+  { number: "04", title: "Infrastructure & open source", detail: "Docker, Linux, GitHub Actions, CI/CD, Git, Jenkins plugin workflows, testing, and contributor documentation.", tools: [
+    { label: "Docker", icon: "https://cdn.simpleicons.org/docker/2496ED" }, { label: "GitHub Actions", icon: "https://cdn.simpleicons.org/githubactions/2088FF" }, { label: "Linux", icon: "https://cdn.simpleicons.org/linux/FCC624" }, { label: "CI/CD", icon: "https://cdn.simpleicons.org/githubactions/2088FF" }, { label: "Git", icon: "https://cdn.simpleicons.org/git/F05032" }, { label: "Jenkins workflows", icon: "https://cdn.simpleicons.org/jenkins/D24939" },
+  ] },
 ];
 
 export default function CapabilitiesPage() {
   return (
-    <main className="page projects-page">
-      <header className="topbar">
-        <a className="brand" href="/">
-          arjun713
-        </a>
-        <nav className="nav">
-          <a href="/#about">
-            <span>About Me</span>
-          </a>
-          <a href="/#projects">
-            <span>Projects</span>
-          </a>
-          <a href="/#experience">
-            <span>Experience</span>
-          </a>
-          <a href="/#skills">
-            <span>Skills</span>
-          </a>
-          <a href="/#contact">
-            <span>Contact</span>
-          </a>
-        </nav>
-        <div className="top-actions">
-          <ThemeToggle />
-        </div>
-      </header>
-
-      <section className="projects-hero">
-        <div>
-          <p className="meta-line">Capabilities</p>
-          <h1 className="section-title">AI systems, RAG workflows, and developer tooling.</h1>
-        </div>
-        <p className="body-copy">
-          A concise overview of the engineering areas I work across, kept off the main navigation
-          so the portfolio stays focused.
-        </p>
+    <main>
+      <SiteHeader />
+      <section className="archive-hero dossier-frame">
+        <p className="overline">Technical skills</p>
+        <h1>Technologies used across my projects.</h1>
+        <p>Grouped by problem area so the stack is quick to scan.</p>
       </section>
-
-      <section className="capabilities-grid" aria-label="Engineering capabilities">
-        {capabilities.map((item, index) => (
-          <article className="capability-item" key={item.title}>
-            <p className="inline-meta">{String(index + 1).padStart(2, "0")}</p>
-            <h2>{item.title}</h2>
-            <p>{item.copy}</p>
-          </article>
-        ))}
+      <section className="capability-grid capability-archive" aria-label="Engineering capabilities">
+        {capabilities.map((capability) => <article key={capability.number}><span>{capability.number}</span><h2>{capability.title}</h2><p>{capability.detail}</p>{capability.tools ? <ul className="skill-logo-list" aria-label="Infrastructure technologies">{capability.tools.map((tool) => <li key={tool.label}><img alt="" src={tool.icon} /><span>{tool.label}</span></li>)}</ul> : null}</article>)}
       </section>
     </main>
   );

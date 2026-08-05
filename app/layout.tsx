@@ -3,9 +3,9 @@ import Script from "next/script";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Mallikarjun G D | AI Engineer",
+  title: "Mallikarjun G D | AI Engineering, RAG & Developer Tools",
   description:
-    "Developer portfolio for Mallikarjun G D focused on AI systems, open source, and developer tooling.",
+    "Portfolio of Mallikarjun G D, a GSoC 2026 Jenkins contributor building retrieval systems, AI evaluation pipelines, developer tools, and full-stack applications.",
   keywords: [
     "Mallikarjun G D",
     "AI Engineer",

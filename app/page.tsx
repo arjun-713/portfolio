@@ -1,314 +1,185 @@
-import { ThemeToggle } from "@/components/theme-toggle";
-import { projects } from "@/data/projects";
+import Link from "next/link";
+import { CheckBadgeIcon, CircleStackIcon, WrenchScrewdriverIcon } from "@heroicons/react/24/outline";
 
-const roles = ["Full Stack Engineer", "AI Engineer", "DevOps Engineer"];
-
-const experience = [
+import { SiteHeader } from "@/components/site-header";
+const featuredProjects = [
   {
-    year: "2026",
-    title: "GSoC Contributor",
-    org: "Jenkins",
-    state: "Active",
+    index: "01", meta: "Open source · GSoC 2026", name: "Jenkins AI-Powered Chatbot", previewClass: "preview-jenkins",
+    summary: "An AI assistant for finding and explaining Jenkins resources through natural-language questions.",
+    contribution: "My contribution: built a repeatable LLM-as-judge evaluation workflow in CI and am developing hybrid GraphRAG retrieval and build-log diagnosis tooling.",
+    evidence: "Evidence: evaluation runs exceeded the 0.85 benchmark for faithfulness, answer relevancy, and contextual recall; contextual recall reached approximately 0.92.",
+    tech: ["Python", "FastAPI", "FAISS", "DeepEval", "NetworkX", "GitHub Actions", "React"], href: "/projects#jenkins-ai-chatbot",
   },
   {
-    year: "2024 - Present",
-    title: "Open Source Contributor",
-    org: "Multiple Repositories",
-    state: "Ongoing",
+    index: "02", meta: "Independent project", name: "DevDocsAI", previewClass: "preview-docs",
+    summary: "A documentation assistant that indexes a public GitHub repository and returns grounded answers with source context.",
+    contribution: "Built an asynchronous repository crawler, document chunking and retrieval pipeline, FastAPI backend, and a Next.js interface with streamed responses.",
+    tech: ["Python", "FastAPI", "LangChain", "ChromaDB", "Gemini embeddings", "Next.js", "SSE"], href: "/projects#devdocsai",
   },
   {
-    year: "2023 - Present",
-    title: "Personal Projects",
-    org: "AI + DevOps + Full Stack",
-    state: "Building",
+    index: "03", meta: "Independent project", name: "CryptoGuard", previewClass: "preview-guard",
+    summary: "A risk-analysis application for inspecting suspicious cryptocurrency accounts, transactions, and broker activity.",
+    contribution: "Built the transaction-analysis workflow, machine-learning risk scoring API, data layer, and React dashboard.",
+    tech: ["Python", "Machine Learning", "FastAPI", "PostgreSQL", "Docker", "React"], href: "/projects#cryptoguard",
   },
 ];
 
-const skillGroups = [
+const capabilities = [
+  { number: "01", title: "Retrieval & evaluation", detail: "RAG, hybrid retrieval, reranking, GraphRAG, FAISS, ChromaDB, DeepEval, LLM-as-judge." },
+  { number: "02", title: "Backend & data", detail: "Python, FastAPI, PostgreSQL, REST APIs, asynchronous processing, data pipelines." },
+  { number: "03", title: "Frontend", detail: "React, Next.js, TypeScript, streamed interfaces, component-based UI development." },
   {
-    title: "AI / RAG",
-    items: [
-      "RAG Pipelines",
-      "FAISS",
-      "DeepEval",
-      "LLM-as-a-Judge",
-      "Ollama",
-      "Mistral GGUF",
-      "Presidio",
-      "NetworkX",
+    number: "04", title: "Infrastructure", detail: "Docker, GitHub Actions, Linux, CI/CD, Git, Jenkins development workflows.",
+    tools: [
+      { label: "Docker", icon: "https://cdn.simpleicons.org/docker/2496ED" },
+      { label: "GitHub Actions", icon: "https://cdn.simpleicons.org/githubactions/2088FF" },
+      { label: "Linux", icon: "https://cdn.simpleicons.org/linux/FCC624" },
+      { label: "CI/CD", icon: "https://cdn.simpleicons.org/githubactions/2088FF" },
+      { label: "Git", icon: "https://cdn.simpleicons.org/git/F05032" },
+      { label: "Jenkins development workflows", icon: "https://cdn.simpleicons.org/jenkins/D24939" },
     ],
   },
-  {
-    title: "Engineering",
-    items: ["Python", "Java", "Jenkins Plugin API", "GitHub Actions", "Docker", "Linux"],
-  },
-  {
-    title: "Web",
-    items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Node.js", "PostgreSQL"],
-  },
-  {
-    title: "Tools",
-    items: ["Git", "VS Code", "Postman", "Figma", "Markdown", "Linux CLI"],
-  },
 ];
-
-const pinnedProjects = projects.filter((project) => project.pinned).slice(0, 2);
 
 const contactLinks = [
-  {
-    href: "mailto:mallikarjungd.dn@gmail.com",
-    iconUrl: "https://api.iconify.design/pixelarticons/mail.svg",
-    label: "Email",
-    value: "mallikarjungd.dn@gmail.com",
-  },
-  {
-    href: "https://github.com/arjun-713",
-    iconUrl: "https://api.iconify.design/pixelarticons/github.svg",
-    label: "GitHub",
-    value: "github.com/arjun-713",
-  },
-  {
-    href: "https://linkedin.com/in/mallikarjungd",
-    iconUrl: "/icons/linkedin-pixel.svg",
-    label: "LinkedIn",
-    value: "linkedin.com/in/mallikarjungd",
-  },
-  {
-    href: "https://twitter.com/arjun713",
-    iconUrl: "https://api.iconify.design/pixelarticons/message-text.svg",
-    label: "Twitter",
-    value: "@arjun713",
-  },
+  { href: "mailto:mallik713arjun@gmail.com", label: "Email", value: "mallik713arjun@gmail.com" },
+  { href: "https://github.com/arjun-713", label: "GitHub", value: "github.com/arjun-713" },
+  { href: "https://linkedin.com/in/mallikarjungd", label: "LinkedIn", value: "linkedin.com/in/mallikarjungd" },
 ];
+
+function SectionHeading({ title, detail }: { title: string; detail?: string }) {
+  return (
+    <div className="section-heading">
+      <h2>{title}</h2>
+      {detail ? <p>{detail}</p> : null}
+    </div>
+  );
+}
 
 export default function Home() {
   return (
-    <main className="page">
-      <header className="topbar">
-        <a className="brand" href="#home">
-          arjun713
-        </a>
-        <nav className="nav">
-          <a href="#about">
-            <span>About Me</span>
-          </a>
-          <a href="#projects">
-            <span>Projects</span>
-          </a>
-          <a href="#experience">
-            <span>Experience</span>
-          </a>
-          <a href="#skills">
-            <span>Skills</span>
-          </a>
-          <a href="#contact">
-            <span>Contact</span>
-          </a>
-        </nav>
-        <div className="top-actions">
-          <ThemeToggle />
-        </div>
-      </header>
+    <main>
+      <SiteHeader />
 
-      <section className="hero" id="home">
-        <div className="hero-grid">
-          <div className="hero-copy">
-            <p className="meta-line">2nd year CSD student &middot; DSCE</p>
-            <h1 className="hero-title">
-              Mallikarjun
-              <span>G D</span>
-            </h1>
-            <ol className="role-list">
-              {roles.map((role, index) => (
-                <li key={role}>
-                  <span>{String(index + 1).padStart(2, "0")}</span>
-                  <strong>{role}</strong>
-                </li>
-              ))}
-            </ol>
-            <p className="hero-lede">
-              I build AI-powered applications, developer tools, and scalable cloud systems with a
-              practical open-source focus.
-            </p>
-            <div className="hero-actions">
-              <a className="cta-button cta-secondary" href="#projects">
-                View Projects
-              </a>
-              <a className="cta-button cta-primary" href="#">
-                Download Resume
-              </a>
-            </div>
+      <section className="hero dossier-frame" id="home">
+        <div className="hero-copy">
+          <p className="overline">Mallikarjun G D · Bengaluru, India</p>
+          <h1>I build AI systems and developer tools.</h1>
+          <p className="hero-intro">
+            Computer Science and Design student and GSoC 2026 contributor at Jenkins, working on
+            retrieval systems, evaluation pipelines, and open-source tools for developers.
+          </p>
+          <div className="action-row">
+            <a className="button button-primary" href="#work">View projects</a>
+            <a className="button button-quiet" href="/resume.pdf">View résumé</a>
+            <a className="hero-github" href="https://github.com/arjun-713" rel="noreferrer" target="_blank">GitHub ↗</a>
           </div>
-          <div className="hero-empty" aria-hidden="true" />
         </div>
+        <aside className="hero-index" aria-label="Portfolio index">
+          <p>Current work</p>
+          <div className="index-mark" aria-hidden="true"><i /><i /><i /></div>
+          <dl>
+            <div><dt>Role</dt><dd>GSoC 2026 Contributor</dd></div>
+            <div><dt>Community</dt><dd>Jenkins</dd></div>
+            <div><dt>Focus</dt><dd>RAG evaluation · GraphRAG · developer tooling</dd></div>
+            <div><dt>Availability</dt><dd>AI/ML and software engineering internships</dd></div>
+          </dl>
+        </aside>
       </section>
 
-      <section className="section" id="about">
-        <div className="section-header">
-          <p className="section-label">About Me</p>
-          <p className="section-meta">B.E. Computer Science and Design &middot; 2nd year &middot; 8.56 CGPA</p>
-        </div>
-        <div className="essay-grid">
-          <div>
-            <h2 className="section-title">Building practical AI systems and developer tools.</h2>
-            <p className="body-copy">
-              I focus on AI applications, RAG workflows, DevOps automation, and full-stack products
-              that solve clear engineering problems.
-            </p>
-          </div>
-          <div className="detail-stack">
-            <div>
-              <p className="detail-label">Education</p>
-              <p>Dayananda Sagar College of Engineering &middot; 8.56 CGPA</p>
-            </div>
-            <div>
-              <p className="detail-label">Focus Areas</p>
-              <p>RAG systems &middot; DevOps tooling &middot; Full-stack engineering &middot; Open source</p>
-            </div>
-            <div>
-              <p className="detail-label">Location</p>
-              <p>Bengaluru, India &middot; IST (UTC +5:30)</p>
-            </div>
-          </div>
-        </div>
+      <section className="proof-strip" aria-label="Career highlights">
+        <p>Google Summer of Code 2026</p><span aria-hidden="true" />
+        <p>Jenkins open source</p><span aria-hidden="true" />
+        <p>RAG evaluation in CI</p><span aria-hidden="true" />
+        <p>Python · FastAPI · React</p>
       </section>
 
-      <section className="section section-wide" id="projects">
-        <div className="section-header">
-          <p className="section-label">Projects</p>
-          <p className="section-meta">Pinned builds with preview thumbnails</p>
-        </div>
-        <div className="pinned-projects">
-          {pinnedProjects.map((project) => (
-            <article className="project-card pinned-project" key={project.name}>
-              <div className={`project-thumb ${project.previewClass}`} aria-hidden="true">
-                <span />
-                <span />
-                <span />
-                <span />
-              </div>
-              <div className="project-card-copy">
-                <p className="inline-meta">
-                  {project.index} &middot; {project.status}
-                </p>
+      <section className="section work-section" id="work">
+        <SectionHeading title="Selected projects" detail="Open-source and independent work in retrieval, evaluation, and applied AI." />
+        <div className="project-list">
+          {featuredProjects.map((project) => (
+            <article className="project-entry" key={project.name}>
+              <div className={`project-diagram ${project.previewClass}`} aria-hidden="true"><span /><span /><span /><span /></div>
+              <div className="project-content">
+                <p className="project-meta">{project.index} / {project.meta}</p>
                 <h3>{project.name}</h3>
-                <p>{project.description}</p>
-                <p className="inline-meta">{project.tech.join(" · ")}</p>
+                <p>{project.summary}</p>
+                <p className="project-contribution">{project.contribution}</p>
+                {project.evidence ? <p className="project-evidence">{project.evidence}</p> : null}
+                <ul aria-label={`${project.name} technologies`}>
+                  {project.tech.map((technology) => <li key={technology}>{technology}</li>)}
+                </ul>
+                <Link className="project-link" href={project.href}>View project details <span aria-hidden="true">→</span></Link>
               </div>
             </article>
           ))}
         </div>
-        <div className="section-actions">
-          <a className="cta-button cta-secondary" href="/projects">
-            View More Projects
-          </a>
-        </div>
+        <Link className="text-link" href="/projects">View project archive <span aria-hidden="true">→</span></Link>
       </section>
 
-      <section className="section section-wide" id="experience">
-        <div className="section-header">
-          <p className="section-label">Experience</p>
-          <p className="section-meta">GSoC 2026 @ Jenkins</p>
-        </div>
-        <p className="body-copy section-intro">
-          Selected as a Google Summer of Code 2026 contributor for the Jenkins community, working
-          on AI-powered developer tooling and plugin ecosystem intelligence.
-        </p>
-        <div className="list-block">
-          {experience.map((item) => (
-            <article className="list-item" key={`${item.year}-${item.title}`}>
-              <div className="list-prefix">{item.year}</div>
-              <div className="list-content">
-                <h3>{item.title}</h3>
-                <p>{item.org}</p>
-                <p className="inline-meta">{item.state}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="section" id="skills">
-        <div className="section-header">
-          <p className="section-label">Skills</p>
-          <p className="section-meta">Tech Stack</p>
-        </div>
-        <div className="accordion-list">
-          {skillGroups.map((group) => (
-            <details className="accordion" key={group.title} open={group.title === "AI / RAG"}>
-              <summary>
-                <span>{group.title}</span>
-                <span>{String(group.items.length).padStart(2, "0")}</span>
-              </summary>
-              <div className="accordion-panel">
-                <p>{group.items.join(" · ")}</p>
-              </div>
-            </details>
-          ))}
-        </div>
-      </section>
-
-      <section className="section contact-section" id="contact">
-        <div className="section-header">
-          <p className="section-label">Contact</p>
-          <p className="section-meta">Work requests and collaboration notes</p>
-        </div>
-        <div className="contact-grid">
-          <div>
-            <h2 className="section-title">Send a practical work request.</h2>
-            <p className="body-copy">
-              Available for AI engineering, MLOps internships, open-source collaboration, and
-              developer tooling work.
-            </p>
-            <div className="contact-link-grid">
-              {contactLinks.map((link) => (
-                <a
-                  className="contact-link"
-                  href={link.href}
-                  key={link.label}
-                  rel="noreferrer"
-                  target="_blank"
-                >
-                  <span className="pixel-icon-box">
-                    <img alt="" className="pixel-social-icon" src={link.iconUrl} />
-                  </span>
-                  <span>
-                    <span className="detail-label">{link.label}</span>
-                    <span>{link.value}</span>
-                  </span>
-                </a>
-              ))}
-            </div>
+      <section className="experience-section dossier-frame" id="experience">
+        <SectionHeading title="Open-source experience" detail="Current role and verified contributions." />
+        <div className="experience-lead">
+          <div className="experience-title">
+            <p className="overline">May 2026—Present</p>
+            <h3><span>Google Summer of Code</span> Contributor · Jenkins</h3>
           </div>
-          <form
-            action="mailto:mallikarjungd.dn@gmail.com"
-            className="work-request-form"
-            encType="text/plain"
-            method="post"
-          >
-            <label>
-              <span>Name</span>
-              <input name="name" placeholder="Your name" required type="text" />
-            </label>
-            <label>
-              <span>Email</span>
-              <input name="email" placeholder="you@example.com" required type="email" />
-            </label>
-            <label>
-              <span>Work request</span>
-              <textarea name="request" placeholder="Project scope, timeline, and context" required />
-            </label>
-            <button className="cta-button cta-primary" type="submit">
-              Send Request
-            </button>
-          </form>
+          <p>
+            Contributing to the Jenkins resources AI chatbot, which helps users retrieve and understand
+            documentation, plugin information, and other Jenkins resources through natural-language questions.
+          </p>
+          <div className="jenkins-mark" aria-label="Jenkins community">J</div>
+        </div>
+        <div className="evidence-grid">
+          <article><CircleStackIcon className="evidence-icon" aria-hidden="true" /><div><h3>Scope</h3><p>Retrieval quality, LLM evaluation, provider integration, GraphRAG, build-log analysis, and user-facing plugin workflows.</p></div></article>
+          <article><CheckBadgeIcon className="evidence-icon" aria-hidden="true" /><div><h3>Delivered</h3><p>A reproducible LLM-as-judge evaluation pipeline in GitHub Actions, retrieval reliability improvements, and reviewable log-sanitization workflows.</p></div></article>
+          <article><WrenchScrewdriverIcon className="evidence-icon" aria-hidden="true" /><div><h3>Current work</h3><p>Hybrid GraphRAG retrieval for relationship-heavy Jenkins questions and focused build-failure diagnosis from sanitized logs.</p></div></article>
+        </div>
+        <div className="experience-note"><p>Earlier Jenkins contributions</p><span>Fixed setup and frontend crashes and improved contributor documentation through merged pull requests before the GSoC coding period.</span></div>
+      </section>
+
+      <section className="section capabilities-section" id="skills">
+        <SectionHeading title="Technical skills" detail="Tools used in projects, grouped by the work they support." />
+        <div className="capability-grid">
+          {capabilities.map((capability) => (
+            <article key={capability.number}>
+              <span>{capability.number}</span>
+              <h3>{capability.title}</h3>
+              <p>{capability.detail}</p>
+              {capability.tools ? (
+                <ul className="skill-logo-list" aria-label="Infrastructure technologies">
+                  {capability.tools.map((tool) => <li key={tool.label}><img alt="" src={tool.icon} /><span>{tool.label}</span></li>)}
+                </ul>
+              ) : null}
+            </article>
+          ))}
         </div>
       </section>
 
-      <footer className="footer">
-        <p>AI Engineering &middot; RAG Systems &middot; DevOps Tooling &middot; Open Source</p>
-        <p>© 2026 Arjun. All rights reserved.</p>
-      </footer>
+      <section className="about-section" id="about">
+        <SectionHeading title="About" />
+        <div className="about-copy">
+          <p>I am a second-year B.E. Computer Science and Design student at Dayananda Sagar College of Engineering. Most of my work sits between applied AI and software engineering: retrieval systems, evaluation pipelines, developer tools, and full-stack interfaces.</p>
+          <p className="working-approach">I prefer measurable evaluation, explicit technical trade-offs, and systems that are straightforward to inspect and test.</p>
+          <dl>
+            <div><dt>Education</dt><dd>B.E. Computer Science and Design · DSCE · 8.56/10 CGPA · 2024—2028</dd></div>
+            <div><dt>Based in</dt><dd>Bengaluru, India · IST (UTC +5:30)</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section className="contact-section dossier-frame" id="contact">
+        <SectionHeading title="Contact" detail="Open to AI/ML and software engineering internships, open-source collaboration, and developer-tooling work." />
+        <div className="contact-links">
+          {contactLinks.map((link) => (
+            <a href={link.href} key={link.label} rel="noreferrer" target={link.href.startsWith("mailto:") ? undefined : "_blank"}>
+              <span>{link.label}</span><strong>{link.value}</strong><i aria-hidden="true">↗</i>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <footer><p>AI systems · Retrieval · Developer tools</p><p>© 2026 Mallikarjun G D</p></footer>
     </main>
   );
 }
