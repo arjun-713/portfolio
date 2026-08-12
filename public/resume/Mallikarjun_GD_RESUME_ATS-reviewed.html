@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Mallikarjun G D — Resume</title>
+        <link
+            href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            *,
+            *::before,
+            *::after {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+
+            html {
+                background: #bbb;
+            }
+
+            body {
+                font-family: "EB Garamond", "Georgia", serif;
+                background: #fff;
+                color: #000;
+                width: 210mm;
+                min-height: 297mm;
+                margin: 0 auto;
+                padding: 13mm 19mm 13mm 19mm;
+                font-size: 10.5pt;
+                line-height: 1.4;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            header {
+                text-align: center;
+                margin-bottom: 7px;
+            }
+
+            .name {
+                font-size: 22pt;
+                font-weight: 700;
+                letter-spacing: 0.01em;
+                line-height: 1.1;
+                margin-bottom: 4px;
+            }
+
+            .role-line {
+                font-size: 10pt;
+                font-weight: 600;
+                margin-bottom: 4px;
+            }
+
+            .contact-line {
+                font-size: 9pt;
+                line-height: 1.6;
+            }
+
+            .contact-line a {
+                color: #26428b;
+                text-decoration: none;
+            }
+            .contact-line a:hover {
+                text-decoration: underline;
+            }
+            .sep {
+                margin: 0 5px;
+                color: #555;
+            }
+
+            .summary {
+                font-size: 9.5pt;
+                line-height: 1.45;
+                text-align: center;
+                color: #222;
+                margin-bottom: 7px;
+                font-style: italic;
+            }
+
+            section {
+                margin-bottom: 7px;
+            }
+
+            .section-title {
+                font-size: 10pt;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.1em;
+                border-bottom: 0.75px solid #000;
+                padding-bottom: 1.5px;
+                margin-bottom: 5px;
+            }
+
+            .entry {
+                display: grid;
+                grid-template-columns: 1fr auto;
+                column-gap: 6px;
+                margin-bottom: 6px;
+            }
+
+            .entry-right {
+                text-align: right;
+                white-space: nowrap;
+            }
+
+            .entry-title {
+                font-weight: 700;
+                font-size: 10.5pt;
+            }
+            .entry-title a {
+                color: #26428b;
+                text-decoration: none;
+            }
+            .entry-title a:hover {
+                text-decoration: underline;
+            }
+            .entry-subtitle {
+                font-style: italic;
+                font-size: 9.5pt;
+            }
+            .entry-date {
+                font-size: 9pt;
+            }
+            .entry-loc {
+                font-style: italic;
+                font-size: 9pt;
+                color: #222;
+            }
+
+            .github-link {
+                display: inline-flex;
+                align-items: center;
+                gap: 4px;
+                font-size: 9pt;
+                color: #000;
+                text-decoration: none;
+            }
+
+            .github-link:hover {
+                text-decoration: underline;
+            }
+
+            .github-link svg,
+            .github-link img {
+                flex-shrink: 0;
+                display: block;
+            }
+
+            .bullets {
+                list-style: none;
+                padding-left: 0;
+                margin-top: 2px;
+            }
+
+            .bullets li {
+                font-size: 9.5pt;
+                padding-left: 14px;
+                position: relative;
+                margin-bottom: 1px;
+                line-height: 1.4;
+            }
+
+            .bullets li::before {
+                content: "◦";
+                position: absolute;
+                left: 3px;
+            }
+
+            .skills-grid {
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+            }
+
+            .skills-row {
+                display: flex;
+                font-size: 9.5pt;
+                line-height: 1.4;
+            }
+
+            .skills-label {
+                font-weight: 700;
+                min-width: 108px;
+                flex-shrink: 0;
+                padding-right: 4px;
+            }
+
+            .honor-list {
+                list-style: none;
+                padding-left: 0;
+            }
+
+            .honor-list li {
+                font-size: 9.5pt;
+                padding-left: 14px;
+                position: relative;
+                margin-bottom: 1px;
+            }
+
+            .honor-list li::before {
+                content: "◦";
+                position: absolute;
+                left: 3px;
+            }
+
+            @media print {
+                html {
+                    background: white;
+                }
+                body {
+                    margin: 0;
+                }
+                .github-link {
+                    color: #000;
+                    text-decoration: none;
+                }
+            }
+
+            @page {
+                size: A4;
+                margin: 0;
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <div class="name">Mallikarjun G D</div>
+            <div class="role-line">
+                AI Engineer | Google Summer of Code 2026 Contributor
+            </div>
+            <div class="contact-line">
+                Bengaluru, India
+                <span class="sep">•</span>
+                <a href="mailto:mallik713arjun@gmail.com"
+                    >mallik713arjun@gmail.com</a
+                >
+                <span class="sep">•</span>
+                <a href="tel:+918431642340">+91 8431642340</a>
+                <span class="sep">•</span>
+                <a
+                    href="https://www.linkedin.com/in/mallikarjun-g-d-97ab8020a/"
+                    target="_blank"
+                    >LinkedIn</a
+                >
+                <span class="sep">•</span>
+                <a href="https://github.com/arjun-713" target="_blank"
+                    >GitHub</a
+                >
+            </div>
+        </header>
+
+        <div class="summary">
+            AI Engineer and full-stack builder with hands-on experience building
+            LLM applications, RAG and GraphRAG systems, Python APIs, backend
+            workflows, and developer tools through open-source and independent
+            projects.
+        </div>
+
+        <!-- SKILLS -->
+        <section>
+            <div class="section-title">Technical Skills</div>
+            <div class="skills-grid">
+                <div class="skills-row">
+                    <span class="skills-label">Programming</span>
+                    <span>Python, TypeScript, JavaScript, SQL, C++, Java</span>
+                </div>
+                <div class="skills-row">
+                    <span class="skills-label">AI &amp; LLM</span>
+                    <span
+                        >LLM applications, Retrieval-Augmented Generation (RAG),
+                        agentic workflows, knowledge graphs, vector search, LLM
+                        evaluation</span
+                    >
+                </div>
+                <div class="skills-row">
+                    <span class="skills-label">APIs &amp; Data</span>
+                    <span
+                        >FastAPI, REST APIs, PostgreSQL, MongoDB, FAISS,
+                        ChromaDB, JSON</span
+                    >
+                </div>
+                <div class="skills-row">
+                    <span class="skills-label">Developer Tools</span>
+                    <span>Git, GitHub Actions, Linux, Docker, CI/CD, Codex, Cursor, Claude Code</span>
+                </div>
+                <div class="skills-row">
+                    <span class="skills-label">Product &amp; Frontend</span>
+                    <span>React, Next.js, Tailwind CSS</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPERIENCE -->
+        <section>
+            <div class="section-title">Experience</div>
+            <div class="entry">
+                <div class="entry-left">
+                    <div class="entry-title">
+                        <a
+                            href="https://github.com/jenkinsci/resources-ai-chatbot-plugin"
+                            target="_blank"
+                            >Google Summer of Code 2026 Contributor — Jenkins</a
+                        >
+                    </div>
+                    <div class="entry-subtitle">
+                        Continue AI-Powered Chatbot for Quick Access to Jenkins
+                        Resources
+                    </div>
+                    <ul class="bullets">
+                        <li>
+                            Built an LLM-as-a-Judge evaluation pipeline in
+                            GitHub Actions that generates responses with local
+                            models and evaluates them using DeepEval (Faithfulness,
+                            Answer Relevancy, Contextual Recall), publishing
+                            results in CI reports and PR comments.
+                        </li>
+                        <li>
+                            Implemented GraphRAG with NetworkX over Jenkins plugin
+                            dependencies sourced from documentation and the Jenkins
+                            Update Center, routing relational queries through the
+                            knowledge graph alongside existing FAISS retrieval.
+                        </li>
+                        <li>
+                            Built a build log diagnosis agent with a parser that
+                            extracts error snippets from large Jenkins logs,
+                            redacts API keys and secrets, and sends sanitized
+                            output to the LLM via chat prompt or in-app button.
+                        </li>
+                        <li>
+                            Added bring-your-own-key API access via LiteLLM and
+                            a providers.json config, letting users
+                            connect any hosted LLM provider without running a
+                            local 7B model or importing individual SDKs.
+                        </li>
+                    </ul>
+                </div>
+                <div class="entry-right">
+                    <div class="entry-date">May 2026 – Present</div>
+                    <div class="entry-loc">Remote</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section>
+            <div class="section-title">Projects</div>
+
+            <div class="entry">
+                <div class="entry-left">
+                    <div class="entry-title">Friday</div>
+                    <div class="entry-subtitle">
+                        Next.js, React, FastAPI, Pydantic, pdf-inspector, RAG
+                    </div>
+                    <ul class="bullets">
+                        <li>
+                            Building an evidence-grounded troubleshooting copilot
+                            for laptop, desktop, router, and printer support,
+                            with native PDF parsing, deterministic cleanup, and
+                            retrieval-ready documentation.
+                        </li>
+                        <li>
+                            Designed for a full-duplex voice workflow that can
+                            handle interruptions and deliver one verified,
+                            citation-backed diagnostic step at a time.
+                        </li>
+                    </ul>
+                </div>
+                <div class="entry-right">
+                    <a
+                        class="github-link"
+                        href="https://github.com/arjun-713"
+                        target="_blank"
+                    >
+                        <img src="../github-mark.svg" alt="" width="13" height="13" />
+                        GitHub
+                    </a>
+                </div>
+            </div>
+
+            <div class="entry">
+                <div class="entry-left">
+                    <div class="entry-title">
+                        <a
+                            href="https://dev-docs-ai-kappa.vercel.app/"
+                            target="_blank"
+                            >DevDocs AI</a
+                        >
+                    </div>
+                    <div class="entry-subtitle">
+                        Next.js, TypeScript, FastAPI, ChromaDB, Gemini API, RAG,
+                        SSE
+                    </div>
+                    <ul class="bullets">
+                        <li>
+                            Built an AI assistant that lets users chat with any
+                            GitHub repository and receive answers with cited
+                            sources grounded in the repository content.
+                        </li>
+                        <li>
+                            Added streamed responses, repository context
+                            switching, and ingestion progress tracking for
+                            multi-repository conversations.
+                        </li>
+                    </ul>
+                </div>
+                <div class="entry-right">
+                    <a
+                        class="github-link"
+                        href="https://github.com/arjun-713/DevDocs-AI"
+                        target="_blank"
+                    >
+                        <img src="../github-mark.svg" alt="" width="13" height="13" />
+                        GitHub
+                    </a>
+                </div>
+            </div>
+
+            <div class="entry">
+                <div class="entry-left">
+                    <div class="entry-title">
+                        <a
+                            href="https://cryptoguard-mauve.vercel.app/"
+                            target="_blank"
+                            >CryptoGuard</a
+                        >
+                    </div>
+                    <div class="entry-subtitle">
+                        React, Vite, Python, FastAPI, Gemini API, Vercel
+                    </div>
+                    <ul class="bullets">
+                        <li>
+                            Built a crypto-risk dashboard that scores suspicious
+                            Ethereum-style transactions, explains why they were
+                            flagged, and supports hold, monitor, and authorize
+                            decisions.
+                        </li>
+                        <li>
+                            Won the Web3Sec Track Prize at Sandbox v2.0 and
+                            placed in the top 10 of 1,500 teams; deployed on
+                            Vercel.
+                        </li>
+                    </ul>
+                </div>
+                <div class="entry-right">
+                    <a
+                        class="github-link"
+                        href="https://github.com/arjun-713/cryptoguard"
+                        target="_blank"
+                    >
+                        <img src="../github-mark.svg" alt="" width="13" height="13" />
+                        GitHub
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- EDUCATION -->
+        <section>
+            <div class="section-title">Education</div>
+            <div class="entry">
+                <div class="entry-left">
+                    <div class="entry-title">
+                        Dayananda Sagar College of Engineering
+                    </div>
+                    <div class="entry-subtitle">
+                        B.E. in Computer Science and Design
+                    </div>
+                    <ul class="bullets">
+                        <li>
+                            CGPA: 8.56 / 10 &nbsp;|&nbsp; Coursework: Data
+                            Structures and Algorithms, Database Management
+                            Systems, Operating Systems, Software Engineering,
+                            Product Design
+                        </li>
+                    </ul>
+                </div>
+                <div class="entry-right">
+                    <div class="entry-date">Aug 2024 – May 2028</div>
+                    <div class="entry-loc">Bengaluru, India</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HONORS -->
+        <section>
+            <div class="section-title">Honors &amp; Awards</div>
+            <ul class="honor-list">
+                <li>
+                    <b>Google Summer of Code 2026 Contributor</b> — Jenkins
+                </li>
+                <li>
+                    <b>Web3Sec Track Prize Winner</b> — Sandbox v2.0, DSCE
+                    (2026)
+                </li>
+            </ul>
+        </section>
+    </body>
+</html>
