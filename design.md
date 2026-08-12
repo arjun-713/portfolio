@@ -1,335 +1,182 @@
-Font for headings: //use this only
-@import url('https://fonts.googleapis.com/css2?family=Jersey+10&display=swap');
-</style>
-
-# design.md — AI Engineering from Scratch
-> Reverse-engineered design specification for `aiengineeringfromscratch.com`  
-> Curriculum v1.0 · 2026 open source · MIT
-
+---
+name: arjun713 Portfolio
+description: A technical-editorial portfolio for AI systems, open source, and developer tooling.
+colors:
+  canvas: "#091326"
+  surface: "#0e1a31"
+  surface-raised: "#142440"
+  ink: "#f4f7ff"
+  muted: "#aab7ce"
+  line: "#2a3e60"
+  signal-blue: "#5878ff"
+  signal-blue-soft: "#91a5ff"
+typography:
+  display:
+    fontFamily: "Chakra Petch, sans-serif"
+    fontSize: "clamp(2.3rem, 4.2vw, 5.8rem)"
+    fontWeight: 700
+    lineHeight: 0.9
+    letterSpacing: "-0.045em"
+  body:
+    fontFamily: "Manrope, sans-serif"
+    fontSize: "clamp(0.92rem, 1.2vw, 1.1rem)"
+    fontWeight: 400
+    lineHeight: 1.65
+  label:
+    fontFamily: "DM Mono, monospace"
+    fontSize: "0.72rem"
+    fontWeight: 700
+    lineHeight: 1.2
+    letterSpacing: "0.06em"
+rounded:
+  compact: "4px"
+  control: "8px"
+  frame: "14px"
+spacing:
+  compact: "0.65rem"
+  standard: "1.25rem"
+  section: "clamp(3rem, 5vw, 5rem)"
+components:
+  button-primary:
+    backgroundColor: "{colors.signal-blue}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.compact}"
+    padding: "0 0.85rem"
+    height: "2.45rem"
+  button-secondary:
+    backgroundColor: "rgba(8,17,35,0.12)"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.compact}"
+    padding: "0 0.85rem"
+    height: "2.45rem"
 ---
 
-## 1. Brand Identity
-
-### Concept
-The site's entire aesthetic is built around **raw craft over polish**. Nothing is decorative for its own sake. The visual language echoes the curriculum's philosophy: you build the thing from math before any framework loads. The brand communicates *rigour, linearity, and completeness* — a spine, not a buffet.
-
-### Brand Voice
-- Terse, precise, declarative.
-- Numbers do heavy lifting: `473 lessons. 20 phases.` not "a comprehensive course."
-- No marketing adjectives. No superlatives.
-- Open source ethos: free forever, no paywall, no signup.
-
-### Wordmark
-```
-AI / FROM SCRATCH
-```
-- Rendered as monospace or near-monospace type.
-- The `/` separator acts as a namespace operator — technical shorthand, not decorative.
-- Appears top-left in the nav across all pages.
-
----
-
-## 2. Color System
-
-The site uses a **high-contrast dark-mode-first** palette. All values are approximate — inferred from the visual aesthetic and the `og-image.png`.
-
-| Token | Role | Value (approx.) |
-|---|---|---|
-| `--bg` | Page background | `#0a0a0a` (near-black) |
-| `--surface` | Card / phase block background | `#111111` |
-| `--border` | Dividers, rule lines | `#1f1f1f` or `#222` |
-| `--text-primary` | Body copy | `#e8e8e8` |
-| `--text-secondary` | Metadata, captions, labels | `#888888` |
-| `--accent` | Links, CTA, active state | `#f0f0f0` or white |
-| `--status-complete` | Completed lesson indicator | green-tinted (e.g. `#22c55e`) |
-| `--status-inprogress` | In-progress lesson indicator | amber/yellow (e.g. `#f59e0b`) |
-| `--status-planned` | Planned lesson indicator | muted grey (`#444`) |
-| `--code-bg` | Inline code / git block | `#161616` |
-| `--code-text` | Code text | `#a8a8a8` or light mint |
-
-**No gradients. No decorative color.** Color is reserved strictly for semantic state: progress, status, interactivity.
-
----
-
-## 3. Typography
-
-### Scale Philosophy
-Typographic scale is tight and utilitarian. Large display text is used exactly once (the hero `<h1>`). Everything else is small and precise.
-
-### Typeface Choices
-| Use | Face | Style |
-|---|---|---|
-| Display / Hero H1 | Serif or slab-serif, or a monospace display | Heavy weight, high contrast |
-| Nav / labels / metadata | Monospace (e.g. `JetBrains Mono`, `IBM Plex Mono`) | Regular, all-caps where used as labels |
-| Body copy | System sans or humanist sans (e.g. `Söhne`, `Geist`, or `Inter` as fallback) | Regular, 16–18px |
-| Code blocks | Monospace | Regular, 13–14px |
-
-### Scale (desktop)
-| Element | Size | Weight | Notes |
-|---|---|---|---|
-| `<h1>` Hero | 56–72px | 700–900 | Line-break intentional: `AI Engineering` / `from Scratch` |
-| `<h2>` Section | 20–24px | 600 | All caps or small caps variant |
-| Body | 16–18px | 400 | Comfortable line-height ~1.65 |
-| Meta / label | 11–13px | 400–500 | `letter-spacing: 0.08em` |
-| Code | 13–14px | 400 | Monospace |
-| Phase counter | 11px | 500 | `FIG_000 · curriculum v1.0` — colophon-style tag |
-
-### Heading Rendering
-The H1 splits deliberately across two lines:
-```
-AI Engineering
-from Scratch
-```
-The second line may be indented or offset to create visual rhythm — a typographic grid-break.
-
----
-
-## 4. Layout & Grid
-
-### Page Structure
-```
-┌─────────────────────────────────────────┐
-│  NAV  [logo]    [Contents][Catalog]…    │
-├─────────────────────────────────────────┤
-│                                         │
-│  HERO                                   │
-│  ┌────────────────────────────────┐     │
-│  │  FIG_000 · curriculum v1.0 tag │     │
-│  │  H1: AI Engineering            │     │
-│  │      from Scratch              │     │
-│  │  Subhead: 473 lessons...       │     │
-│  │  Author line                   │     │
-│  │  [GitHub CTA]  [Follow]        │     │
-│  └────────────────────────────────┘     │
-│                                         │
-│  EDITORIAL BLOCK: "How this works"      │
-│  ┌────────────────────────────────┐     │
-│  │  Long-form prose               │     │
-│  └────────────────────────────────┘     │
-│                                         │
-│  PROGRESS DASHBOARD                     │
-│  ┌──────────┬──────────┬──────────┐    │
-│  │ Lessons  │ Phases   │Languages │    │
-│  └──────────┴──────────┴──────────┘    │
-│                                         │
-│  CURRICULUM ACCORDION (20 phases)       │
-│  ┌──────────────────────────────────┐  │
-│  │ ▶ Phase 01 — Linear Algebra      │  │
-│  │ ▶ Phase 02 — Calculus & Prob.    │  │
-│  │   …                              │  │
-│  └──────────────────────────────────┘  │
-│                                         │
-│  COLOPHON / FOOTER                      │
-│  git clone block + links               │
-└─────────────────────────────────────────┘
-```
-
-### Column System
-- Max content width: `780px–900px` (readable single-column prose).
-- No multi-column grid for body content — intentionally **single spine**.
-- Padding: `24–48px` horizontal on desktop; `16–20px` on mobile.
-- The curriculum list breaks into an accordion that fills full width.
-
----
-
-## 5. Navigation
-
-### Top Nav
-```
-AI / FROM SCRATCH          [Contents] [Catalog] [Roadmap] [Glossary] […]
-```
-- Sticky or static — likely static (no scrolling overhead on a content-dense page).
-- `[…]` expands or links to the GitHub repo.
-- **`N`** badge in the top-right — appears to be a notification or "New" indicator. Monospaced. May represent a changelog count.
-- No hamburger menu on desktop. On mobile, collapses to icon.
-- Active page tab is visually distinguished (underline or weight).
-
-### In-page Anchors
-- "Skip to content" link for accessibility (`#main`).
-- `#contents` anchor for the curriculum section.
-
----
-
-## 6. Interactive Components
-
-### 6.1 Progress Dashboard
-Three stat bars rendered side by side:
-```
-Finished Lessons  [████░░░░░] 0 / 0
-Phases            [████░░░░░] 0 / 0
-Languages         [████████] 4
-Glossary Terms    [···]
-```
-- Bar style: thin horizontal progress bars, monochrome fill.
-- Numbers appear inline or below the bar.
-- Progress is read from `localStorage` — browser-only, no server.
-- A **"Reset progress"** button (modal-triggered by `×` icon) clears stored state.
-
-### 6.2 Curriculum Accordion
-- 20 phase rows, each expandable.
-- Each row shows: Phase number, Phase name, status indicator dot.
-- Expanded state reveals all lessons in that phase as a flat list.
-- Status legend: `● Complete  ● In progress  ● Planned`
-- Clicking a lesson may toggle completion state (stored locally).
-
-### 6.3 Catalog Page (`catalog.html`)
-Full searchable, filterable table:
-- **Filters**: Phase (dropdown), Status (Complete / Planned)
-- **Table columns**: Phase, Lesson name, Type, Language, Status
-- Language tags: `Python`, `TypeScript`, `Rust`, `Julia` — rendered as small inline badges.
-
-### 6.4 Roadmap Page (`prereqs.html`)
-Interactive prerequisite graph:
-- Nodes = phases, edges = dependencies.
-- Click a node → highlights prereqs (upstream) and unlocks (downstream).
-- Status colours match the global status system.
-- Scrollable horizontally (`↔ Scroll to explore`).
-- Clear selection button (`✕`).
-
-### 6.5 Code Block (Colophon)
-```bash
-git clone https://github.com/rohitg00/ai-engineering-from-scratch.git
-```
-- Single-line code block with a **copy button** (`cp` label).
-- Monospace, dark background, subtle border.
-
----
-
-## 7. Status System
-
-Used consistently across the accordion, catalog, and roadmap:
-
-| State | Visual | Meaning |
-|---|---|---|
-| `Complete` | Filled green dot / row | Math, code, and test all written |
-| `In progress` | Filled amber dot / row | Being actively developed |
-| `Planned` | Hollow or grey dot / row | Scheduled, not yet started |
-
-The status legend appears inline near the curriculum section header as three labelled dots.
-
----
-
-## 8. Page Inventory
-
-| Page | URL | Purpose |
-|---|---|---|
-| Home | `/index.html` | Hero + philosophy + progress + accordion curriculum |
-| Catalog | `/catalog.html` | Filterable lesson table (all 473) |
-| Roadmap | `/prereqs.html` | Interactive phase dependency graph |
-| Glossary | `/glossary.html` | Term definitions |
-| GitHub | external | Full source, lesson files, runnable code |
-
----
-
-## 9. Content Architecture
-
-### Curriculum Data Model (inferred)
-Each lesson has:
-```json
-{
-  "phase": 1,
-  "phase_name": "Linear Algebra",
-  "lesson_id": "01.03",
-  "lesson_name": "Matrix Multiplication",
-  "type": "derivation | implementation | test",
-  "language": "Python | TypeScript | Rust | Julia",
-  "status": "complete | in_progress | planned"
-}
-```
-
-### State Management
-- All progress stored in **`localStorage`** (browser-only).
-- No account system, no server-side tracking.
-- Reset clears all stored keys.
-- `N` badge in nav may reflect recently added lessons (could be a local count or hardcoded).
-
----
-
-## 10. Motion & Interaction Design
-
-### Accordion
-- Expand/collapse with a smooth `max-height` CSS transition (~200ms ease).
-- Chevron or `▶` rotates 90° on expand.
-
-### Progress Bars
-- Bars animate from 0 → current value on page load.
-- Duration: ~600ms, ease-out.
-
-### Roadmap Graph
-- Node hover: highlight + scale pulse.
-- Click: fade non-selected nodes to 20% opacity; selected + connected nodes full opacity.
-- Transition: ~150ms.
-
-### General
-- No scroll-triggered animations.
-- No parallax.
-- Hover states on links: colour shift or underline reveal.
-- All motion respects `prefers-reduced-motion`.
-
----
-
-## 11. Footer / Colophon
-
-```
-The entire curriculum is on GitHub. Clone it, fork it, learn at your own pace.
-No paywall, no signup. Every lesson has runnable code in Python, TypeScript,
-Rust, or Julia, depending on what fits the concept best.
-
-git clone https://github.com/rohitg00/ai-engineering-from-scratch.git  [cp]
-
-© 2026 · open source · free forever
-
-[GitHub] [Catalog] [Glossary] [Report]
-```
-
-- Footer links are minimal and functional.
-- The colophon block is editorial in tone — explains the project without selling it.
-- Copyright line reinforces the free/open ethos.
-
----
-
-## 12. Accessibility
-
-- `Skip to content` link at the top.
-- Semantic HTML throughout (nav, main, section, h1–h3 hierarchy).
-- Status communicated via both colour and text label (not colour-only).
-- Keyboard navigable accordion.
-- `aria-expanded` on accordion toggles.
-- `prefers-reduced-motion` respected for transitions.
-
----
-
-## 13. Performance Constraints
-
-- Static HTML — no build step, no framework.
-- JavaScript: minimal, vanilla. Used for accordion, progress tracking, graph rendering.
-- All progress data in `localStorage` — zero network requests for state.
-- Roadmap graph is likely SVG + D3.js or hand-rolled canvas.
-- Fonts loaded via `@font-face` or a CDN with `font-display: swap`.
-- Target: < 200kb total page weight on index.
-
----
-
-## 14. Tone & Writing Patterns
-
-| Pattern | Example |
-|---|---|
-| Stat-first headlines | `473 lessons. 20 phases.` |
-| No filler words | "No five-minute videos, no copy-paste deploys, no hand-holding." |
-| Technical precision | "Backprop. Tokenizer. Attention. Agent loop." — fragments, not sentences |
-| Anti-marketing | "By the time PyTorch shows up, you already know what it's doing under the hood." |
-| Time-honesty | "Each one ships when its math, code, and test are all written." |
-
-The writing treats the reader as a peer engineer, not a student to be sold to.
-
----
-
-## 15. What to Preserve in a Redesign
-
-1. **Single-column spine** — the linear layout mirrors the linear curriculum.
-2. **Monochrome + semantic colour** — don't introduce decorative colour.
-3. **Terse copy** — the voice is the brand.
-4. **Browser-local progress** — privacy-respecting, zero signup.
-5. **Status system consistency** — same dots, same colours, across all three views.
-6. **The `AI / FROM SCRATCH` wordmark** — the `/` as namespace operator is distinctive.
-7. **Code block in footer** — the `git clone` as the primary CTA is a strong signal of the audience.
+# Design System: arjun713 Portfolio
+
+## Overview
+
+**Creative North Star: "The Retrieval Field Manual"**
+
+This portfolio feels like a precise technical field document brought to life: dark blue operating surfaces, luminous signal-blue metadata, and oversized engineered type. It should make recruiters feel that the work is inspectable, practical, and alive rather than packaged as a generic product pitch.
+
+The full-bleed animated hero is atmospheric rather than decorative; its motion gives the opening a sense of a live retrieval field. Content sections become quieter, bordered dossiers that reward scanning. The visual system stays boxy, technical, and deliberately sparse.
+
+**Key Characteristics:**
+
+- Editorial display type meets operational mono labels.
+- Blue is a scarce signal color, not an all-purpose decoration.
+- Borders and tonal layers create structure before shadows do.
+- Project work and verifiable paths outward take priority over ornamental UI.
+
+## Colors
+
+The palette is dark-mode-first navy with one electric signal blue, backed by a high-contrast light theme that preserves the same hierarchy.
+
+### Primary
+
+- **Signal Blue** (`#5878ff`): Calls to action, active states, metadata emphasis, and the GSoC contribution title.
+- **Signal Blue Soft** (`#91a5ff`): Secondary links, labels, and technical markers.
+
+### Neutral
+
+- **Night Canvas** (`#091326`): Main page field.
+- **Dossier Surface** (`#0e1a31`): Framed sections and navigation background.
+- **Raised Surface** (`#142440`): Marquee and raised context.
+- **Paper Ink** (`#f4f7ff`): Primary reading color.
+- **Field Note** (`#aab7ce`): Supporting body copy.
+- **Blueprint Line** (`#2a3e60`): Borders, dividers, and technical framing.
+
+### Named Rules
+
+**The Signal Scarcity Rule.** Use electric blue for action, state, and proof; do not flood entire surfaces with it.
+
+## Typography
+
+**Display Font:** Chakra Petch, sans-serif.
+
+**Body Font:** Manrope, sans-serif.
+**Label/Mono Font:** DM Mono, monospace.
+
+**Character:** The display face carries the engineered, all-caps editorial voice; Manrope handles readable human explanation; DM Mono makes dates, metadata, and controls feel inspectable.
+
+### Hierarchy
+
+- **Display** (700, `clamp(3.2rem, 4.2vw, 5.8rem)`, 0.88): Hero statement and the few highest-impact experience titles.
+- **Headline** (700, `clamp(2.3rem, 3.6vw, 4.25rem)`, 0.9): Section titles.
+- **Title** (700, `clamp(1.45rem, 2vw, 2.15rem)`, 0.96): Project and capability titles.
+- **Body** (400, `clamp(0.92rem, 1.2vw, 1.1rem)`, 1.65): Supporting narrative with a constrained readable measure.
+- **Label** (700, 0.65–0.75rem, uppercase, 0.055–0.075em tracking): Metadata, action labels, navigation, and proof signals.
+
+### Named Rules
+
+**The Two-Voice Rule.** Display type earns attention; mono type proves detail. Do not use either as generic decoration.
+
+## Layout
+
+The hero runs edge-to-edge, with only its text column constrained. Interior content uses a wide `120rem` maximum and generous responsive padding. Project work is a two-by-two grid on desktop and stacks to one column below 980px. Skills move from four columns to two at 1200px and one at 700px. The sticky navigation is inset on desktop and becomes a compact two-row control on mobile.
+
+The baseline rhythm is 0.65rem for compact controls, 1.25rem for normal content gaps, and `clamp(3rem, 5vw, 5rem)` for section cadence. Sections use borders and dividers rather than nested cards.
+
+## Elevation & Depth
+
+Depth is mostly tonal: navy canvas behind slightly lighter dossier surfaces. The navigation alone uses soft ambient elevation and backdrop blur, because it must stay legible over the animated hero. Project covers lift by 3px on hover; other content remains structurally flat.
+
+### Shadow Vocabulary
+
+- **Glass Navigation** (`0 16px 40px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.14)`): Floating context over the hero.
+- **Scrolled Navigation** (`0 18px 48px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.12)`): Stronger navigation separation after the hero.
+
+### Named Rules
+
+**The Flat Evidence Rule.** Evidence sections use lines and tonal planes; reserve shadows for floating navigation and interactive lift.
+
+## Shapes
+
+The system is deliberately boxy. Controls use 4px or 8px radii; framed sections use 14px; ordinary project layouts remain square and border-led. Avoid pill controls, soft cards, and rounded dashboard mosaics.
+
+## Components
+
+### Buttons
+
+- **Shape:** Compact, technical rectangles (4px radius) with mono uppercase labels.
+- **Primary:** Signal blue background, paper-ink text, 2.45rem minimum height.
+- **Secondary:** Transparent navy treatment with a clear border.
+- **Hover / Focus:** Lift 2px or change border/foreground; focus must remain visible without relying on color alone.
+
+### Navigation
+
+- **Style:** Inset glass frame with 8px corners, blurred translucent navy, centered mono navigation, and right-aligned utility controls.
+- **States:** Underline and brightness establish active/hover state; the frame becomes substantially more opaque after the hero.
+- **Mobile:** Wordmark and controls stay on row one; navigation scrolls horizontally on row two.
+
+### Project Entries
+
+- **Style:** No outer card. A 3:2 cover receives the frame; adjacent copy supplies metadata, proof, and outbound links.
+- **Hover:** Cover shifts up 3px and its border becomes signal blue.
+
+### Dossier Frames
+
+- **Style:** Surface fill, Blueprint Line border, 14px corner radius, generous inset spacing.
+- **Use:** Experience and contact only, where a framed technical record adds meaning.
+
+### Signature Component: Retrieval Field Hero
+
+An animated WebGL wave field sits behind a limited-width hero statement and its actions. It must support dark and light themes, never compete with the text, and obey reduced-motion preferences.
+
+## Do's and Don'ts
+
+### Do:
+
+- **Do** keep the hero as a single full-bleed atmospheric composition with readable left-anchored content.
+- **Do** use blue as evidence, interaction, and state—not background filler.
+- **Do** pair strong display hierarchy with concrete, human technical copy.
+- **Do** preserve thin rules, mono labels, and wide scanning layouts for recruiter review.
+- **Do** make every motion optional for people who prefer reduced motion.
+
+### Don't:
+
+- **Don't** introduce rounded pill controls, generic SaaS cards, stat mosaics, or decorative logo clouds.
+- **Don't** place long body copy at headline contrast or allow it to compete with display type.
+- **Don't** let mobile navigation consume the hero’s first viewport without a compensating compact treatment.
+- **Don't** add cyan gradient ornaments outside the one intentional animated hero field.
+- **Don't** use unrelated design documentation or curriculum-era rules as visual authority for this portfolio.

@@ -1,12 +1,9 @@
-import { SectionHeading } from "@/components/portfolio/section-heading";
-
 export function AboutSection() {
   return (
     <section className="section about-section" id="about" aria-labelledby="about-title">
       <div>
         <div className="section-heading">
           <h2 id="about-title">About</h2>
-          <div className="section-heading-meta"><span>04 — Profile</span></div>
         </div>
       </div>
       <div className="about-copy">

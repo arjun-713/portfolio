@@ -12,11 +12,11 @@ export function Hero() {
           Second-year Computer Science and Design student, currently working as a Google Summer of Code contributor with Jenkins. I spend most of my time on retrieval, evaluation, and the parts of an AI system that decide whether it can actually be trusted.
         </p>
         <div className="action-row">
-          <a className="button button-primary" href="#work">View projects</a>
-          <a className="button button-quiet" href="/resume/Mallikarjun_GD_Resume_AI_ENGG.pdf" download>View résumé</a>
+          <a className="button button-primary" href="/resume/Mallikarjun_GD_Resume_AI_ENGG.pdf" download>View résumé</a>
+          <a className="button button-quiet" href="#work">View projects</a>
           <a className="hero-github" href="https://github.com/arjun-713" target="_blank" rel="noreferrer">
-            <Image src="https://cdn.simpleicons.org/github/ffffff" alt="" width={18} height={18} unoptimized />
-            GitHub ↗
+            <Image src="/icons/github.svg" alt="" width={18} height={18} />
+            <span>GitHub ↗</span>
           </a>
         </div>
       </div>

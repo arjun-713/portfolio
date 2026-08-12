@@ -3,8 +3,9 @@ import type { Metadata } from "next";
 import { SiteHeader } from "@/components/site-header";
 
 export const metadata: Metadata = {
-  title: "Technical Skills | Mallikarjun G D",
+  title: "Technical Skills",
   description: "Technical skills used by Mallikarjun G D across RAG, AI evaluation, backend engineering, frontend development, databases, Docker, Linux, and CI/CD.",
+  alternates: { canonical: "/capabilities" },
 };
 
 const capabilities = [

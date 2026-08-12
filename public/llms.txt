@@ -1,0 +1,26 @@
+# Mallikarjun G D — AI Engineering Portfolio
+
+Mallikarjun G D is an AI Engineering student and Google Summer of Code 2026 contributor with Jenkins, based in Bengaluru, India.
+
+## Focus
+
+- Retrieval-augmented generation (RAG), GraphRAG, vector search, and evaluation pipelines.
+- Developer tools, FastAPI services, React and Next.js applications, and open-source engineering.
+- Jenkins resources AI chatbot: retrieval quality evaluation in CI, graph-based retrieval, and build-failure diagnosis work.
+
+## Primary pages
+
+- Portfolio: /
+- Projects: /projects
+- Technical skills: /capabilities
+- Jenkins writing: /blogs
+
+## Profiles and primary sources
+
+- GitHub: https://github.com/arjun-713
+- LinkedIn: https://www.linkedin.com/in/mallikarjun-g-d-97ab8020a/
+- Jenkins author page: https://www.jenkins.io/blog/authors/arjun-713/
+
+## Content provenance
+
+The project and experience facts on this site are maintained by Mallikarjun G D. Full Jenkins articles remain canonical on jenkins.io and are linked from /blogs.

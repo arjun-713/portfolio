@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-08-12T16:14:00+05:30",
+  "title": "Design System: arjun713 Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "canvas": { "role": "neutral", "displayName": "Night Canvas", "canonical": "#091326", "tonalRamp": ["#07101f", "#091326", "#0e1a31", "#142440", "#2a3e60", "#52647f", "#aab7ce", "#f4f7ff"] },
+      "signal-blue": { "role": "primary", "displayName": "Signal Blue", "canonical": "#5878ff", "tonalRamp": ["#111b52", "#1c2e89", "#304ac9", "#5878ff", "#91a5ff", "#bac6ff", "#dce3ff", "#f4f6ff"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Engineered Display", "purpose": "Hero statements and high-signal section titles." },
+      "body": { "displayName": "Human Technical Body", "purpose": "Readable technical narrative and proof." },
+      "label": { "displayName": "Field Label", "purpose": "Metadata, navigation, dates, and technical controls." }
+    },
+    "shadows": [
+      { "name": "glass-navigation", "value": "0 16px 40px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.14)", "purpose": "Separate the floating header from animated hero imagery." }
+    ],
+    "motion": [
+      { "name": "standard-interaction", "value": "200ms ease", "purpose": "Button, link, and project-cover state changes." },
+      { "name": "hero-entry", "value": "700ms cubic-bezier(.2,.8,.2,1)", "purpose": "One-time arrival for hero copy." }
+    ],
+    "breakpoints": [
+      { "name": "wide-skills", "value": "1200px" },
+      { "name": "tablet", "value": "980px" },
+      { "name": "mobile", "value": "700px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The primary route into project work.",
+      "html": "<button class=\"ds-btn-primary\">VIEW PROJECTS</button>",
+      "css": ".ds-btn-primary{min-height:2.45rem;padding:0 .85rem;border:1px solid #5878ff;border-radius:4px;background:#5878ff;color:#f4f7ff;font-family:'DM Mono',monospace;font-size:.62rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;transition:transform .2s ease,background .2s ease}.ds-btn-primary:hover{transform:translateY(-2px);background:#6c88ff}.ds-btn-primary:focus-visible{outline:2px solid #f4f7ff;outline-offset:3px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "A quiet adjacent action, usually résumé download.",
+      "html": "<button class=\"ds-btn-secondary\">VIEW RÉSUMÉ</button>",
+      "css": ".ds-btn-secondary{min-height:2.45rem;padding:0 .85rem;border:1px solid #a8b6ce;border-radius:4px;background:rgba(8,17,35,.12);color:#f4f7ff;font-family:'DM Mono',monospace;font-size:.62rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;transition:transform .2s ease,border-color .2s ease}.ds-btn-secondary:hover{transform:translateY(-2px);border-color:#f4f7ff}.ds-btn-secondary:focus-visible{outline:2px solid #91a5ff;outline-offset:3px}"
+    },
+    {
+      "name": "Glass Navigation",
+      "kind": "nav",
+      "refersTo": "site-header",
+      "description": "Sticky contextual navigation for the full-bleed portfolio.",
+      "html": "<nav class=\"ds-nav\"><strong>arjun713.</strong><a href=\"#\">PROJECTS</a><a href=\"#\">EXPERIENCE</a><button>RÉSUMÉ</button></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:1.25rem;min-height:4.35rem;padding:0 1.55rem;border:1px solid rgba(198,212,240,.31);border-radius:8px;background:rgba(9,20,38,.7);color:#b8c4dc;backdrop-filter:blur(24px) saturate(160%);font-family:'DM Mono',monospace;font-size:.72rem;font-weight:700}.ds-nav strong{margin-right:auto;color:#f8fbff;font-family:'Chakra Petch',sans-serif}.ds-nav a:hover{color:#fff;text-decoration:underline;text-underline-offset:.4rem}.ds-nav button{padding:.62rem .75rem;border:1px solid #5878ff;background:transparent;color:#91a5ff;font:inherit}.ds-nav button:focus-visible{outline:2px solid #f4f7ff;outline-offset:3px}"
+    },
+    {
+      "name": "Dossier Frame",
+      "kind": "card",
+      "refersTo": "dossier-frame",
+      "description": "A sparse bordered record for experience and contact content.",
+      "html": "<article class=\"ds-dossier\"><small>EXPERIENCE</small><h3>Google Summer of Code</h3><p>Technical contribution and evidence live here.</p></article>",
+      "css": ".ds-dossier{padding:2rem;border:1px solid #2a3e60;border-radius:14px;background:#0e1a31;color:#f4f7ff;font-family:Manrope,sans-serif}.ds-dossier small{color:#91a5ff;font-family:'DM Mono',monospace;font-weight:700;letter-spacing:.06em}.ds-dossier h3{margin:.75rem 0;font-family:'Chakra Petch',sans-serif;font-size:2rem;line-height:.95}.ds-dossier p{margin:0;color:#aab7ce;line-height:1.65}"
+    },
+    {
+      "name": "Project Entry",
+      "kind": "custom",
+      "refersTo": "project-entry",
+      "description": "A cover-led portfolio entry without a generic outer card.",
+      "html": "<article class=\"ds-project\"><div class=\"ds-cover\"></div><div><small>01 · VOICE RAG</small><h3>Project title</h3><p>Concise project evidence.</p><a href=\"#\">REPOSITORY ↗</a></div></article>",
+      "css": ".ds-project{display:grid;grid-template-columns:minmax(10rem,.9fr) minmax(12rem,1fr);gap:1.1rem;color:#f4f7ff;font-family:Manrope,sans-serif}.ds-cover{aspect-ratio:3/2;border:1px solid #2a3e60;border-radius:7px;background:#142440;transition:transform .25s ease,border-color .25s ease}.ds-project:hover .ds-cover{transform:translateY(-3px);border-color:#5878ff}.ds-project small,.ds-project a{color:#91a5ff;font-family:'DM Mono',monospace;font-size:.7rem;font-weight:700}.ds-project h3{margin:.55rem 0;font-family:'Chakra Petch',sans-serif;font-size:1.7rem}.ds-project p{color:#aab7ce;line-height:1.55}.ds-project a:focus-visible{outline:2px solid #f4f7ff;outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Retrieval Field Manual",
+    "overview": "A dark technical field document for inspectable AI systems and developer work. Animated hero atmosphere gives way to sparse dossiers and cover-led evidence.",
+    "keyCharacteristics": ["Editorial display type meets operational mono labels.", "Blue is a scarce signal color.", "Borders and tonal layers create structure before shadows do.", "Project work comes before ornamental UI."],
+    "rules": [
+      { "name": "The Signal Scarcity Rule", "body": "Use electric blue for action, state, and proof; do not flood entire surfaces with it.", "section": "colors" },
+      { "name": "The Two-Voice Rule", "body": "Display type earns attention; mono type proves detail.", "section": "typography" },
+      { "name": "The Flat Evidence Rule", "body": "Evidence sections use lines and tonal planes; reserve shadows for floating navigation and interactive lift.", "section": "elevation" }
+    ],
+    "dos": ["Do keep the hero as one full-bleed atmospheric composition.", "Do use blue as evidence, interaction, and state.", "Do preserve thin rules and mono labels for recruiter scanning."],
+    "donts": ["Don't introduce pill controls or generic SaaS card grids.", "Don't let supporting copy compete with display type.", "Don't add cyan gradient ornaments outside the hero field."]
+  }
+}

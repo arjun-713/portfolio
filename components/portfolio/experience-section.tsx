@@ -22,7 +22,8 @@ export function ExperienceSection() {
             <Image src="/icons/jenkins.png" alt="Jenkins" width={72} height={72} unoptimized />
           </div>
           <a className="experience-repository" href="https://github.com/jenkinsci/resources-ai-chatbot-plugin" target="_blank" rel="noreferrer">
-            <span aria-hidden="true">♧</span> resources-ai-chatbot-plugin ↗
+            <Image src="/icons/github.svg" alt="" width={16} height={16} />
+            <span>resources-ai-chatbot-plugin ↗</span>
           </a>
         </div>
       </div>

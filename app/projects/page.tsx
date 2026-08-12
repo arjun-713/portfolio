@@ -1,9 +1,38 @@
+import type { Metadata } from "next";
+import Image from "next/image";
 import { SiteHeader } from "@/components/site-header";
 import { projects } from "@/data/projects";
+import { site, siteUrl } from "@/data/site";
+
+export const metadata: Metadata = {
+  title: "AI Engineering Projects",
+  description: "AI engineering, RAG, developer tooling, and full-stack projects by Mallikarjun G D, including DevDocs AI, CryptoGuard, DevBoard, and Friday.",
+  alternates: { canonical: "/projects" },
+};
 
 export default function ProjectsPage() {
+  const baseUrl = siteUrl();
+  const projectsSchema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "AI engineering projects by Mallikarjun G D",
+    itemListElement: projects.map((project, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      item: {
+        "@type": "SoftwareSourceCode",
+        name: project.name,
+        description: project.description,
+        url: `${baseUrl}/projects#${project.id}`,
+        codeRepository: project.github,
+        programmingLanguage: project.tech,
+        author: { "@type": "Person", name: site.name },
+      },
+    })),
+  };
   return (
     <main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(projectsSchema) }} />
       <SiteHeader />
       <section className="archive-hero dossier-frame">
         <p className="overline">Projects</p>
@@ -14,7 +43,7 @@ export default function ProjectsPage() {
         {projects.map((project) => (
           <article className="archive-entry" id={project.id} key={project.name}>
             <div className="project-diagram project-cover-frame">
-              <img className="project-cover" src={project.cover} alt={`${project.name} project cover`} />
+              <Image className="project-cover-image" src={project.cover} alt={`${project.name} project cover`} fill priority={project.index === "01"} sizes="(max-width: 700px) 100vw, 40vw" />
             </div>
             <div>
               <p className="project-meta">{project.index} / {project.meta}</p>
