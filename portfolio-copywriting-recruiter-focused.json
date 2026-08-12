@@ -1,83 +1,37 @@
 {
   "document": {
     "name": "Portfolio copy inventory",
-    "version": "2.0.0",
-    "purpose": "Recruiter-focused inventory of visible portfolio copy and its presentation metadata.",
+    "version": "3.1.0",
+    "purpose": "Recruiter-focused inventory of the copy currently rendered by the portfolio and its presentation metadata.",
     "content_rules": [
-      "Lead with the target role, strongest current work, and verifiable proof.",
-      "Every featured project should state the problem, personal contribution, evidence or current status, technology, and a link to inspect the work.",
-      "Use direct language. Avoid slogans, self-praise, vague impact claims, and adjectives such as innovative, scalable, robust, or cutting-edge unless supported by evidence.",
-      "Do not add employers, metrics, testimonials, users, or accomplishments without verification.",
-      "Use first person only when it clarifies ownership or a technical decision.",
-      "Keep summaries short enough to scan; move implementation details and trade-offs into project case studies.",
-      "Primary text carries the recruiter narrative. Secondary text provides dates, stack, status, and supporting evidence.",
-      "Desktop placement refers to the default wide layout. Mobile placement records the responsive stack order."
+      "Treat the rendered Next.js components and data/projects.ts as the source of truth.",
+      "Keep summaries concise, factual, and easy for recruiters to scan.",
+      "Do not add employers, metrics, testimonials, links, or accomplishments without verification.",
+      "Primary text carries the recruiter narrative; secondary text provides dates, labels, stack, status, and supporting evidence.",
+      "Desktop placement describes the default wide layout; mobile placement describes responsive stacking order."
     ],
     "project_case_study_requirements": [
+      "Project name and status",
       "One-sentence project summary",
-      "Problem and intended user",
-      "Role and personal contribution",
-      "System or implementation overview",
-      "Important technical decisions and trade-offs",
-      "Verified result, evaluation, or honest current status",
-      "Repository, live demo, documentation, or pull-request links"
+      "Personal contribution or evidence",
+      "Technology list",
+      "Repository and live deployment links when available"
     ]
   },
   "global": {
     "shared_header": {
       "section": "Global navigation",
-      "desktop_placement": "Sticky header: wordmark at left, navigation centered, résumé and theme controls at right.",
+      "desktop_placement": "Sticky glass header: wordmark at left, navigation centered, résumé and theme controls at right.",
       "mobile_placement": "Wordmark and controls on the first row; horizontally scrollable navigation on the second row.",
       "items": [
-        {
-          "copy": "arjun713.",
-          "type": "wordmark",
-          "priority": "primary",
-          "action": "Navigate to /"
-        },
-        {
-          "copy": "Projects",
-          "type": "navigation label",
-          "priority": "secondary",
-          "action": "Navigate to /#work"
-        },
-        {
-          "copy": "Experience",
-          "type": "navigation label",
-          "priority": "secondary",
-          "action": "Navigate to /#experience"
-        },
-        {
-          "copy": "Skills",
-          "type": "navigation label",
-          "priority": "secondary",
-          "action": "Navigate to /#skills"
-        },
-        {
-          "copy": "About",
-          "type": "navigation label",
-          "priority": "secondary",
-          "action": "Navigate to /#about"
-        },
-        {
-          "copy": "Contact",
-          "type": "navigation label",
-          "priority": "secondary",
-          "action": "Navigate to /#contact"
-        },
-        {
-          "copy": "Résumé",
-          "type": "navigation CTA",
-          "priority": "primary",
-          "action": "Open /resume.pdf"
-        },
-        {
-          "copy": "Switch to light mode / Switch to dark mode",
-          "type": "accessible theme-control label",
-          "priority": "utility",
-          "placement": "right",
-          "visibility": "screen-reader label"
-        }
+        { "copy": "arjun713.", "type": "wordmark", "priority": "primary", "placement": "left", "action": "Navigate to /" },
+        { "copy": "Projects", "type": "navigation label", "priority": "secondary", "placement": "center", "action": "Navigate to /#work" },
+        { "copy": "Experience", "type": "navigation label", "priority": "secondary", "placement": "center", "action": "Navigate to /#experience" },
+        { "copy": "Skills", "type": "navigation label", "priority": "secondary", "placement": "center", "action": "Navigate to /#skills" },
+        { "copy": "About", "type": "navigation label", "priority": "secondary", "placement": "center", "action": "Navigate to /#about" },
+        { "copy": "Contact", "type": "navigation label", "priority": "secondary", "placement": "center", "action": "Navigate to /#contact" },
+        { "copy": "Résumé", "type": "navigation CTA", "priority": "primary", "placement": "right", "action": "Download /resume/Mallikarjun_GD_Resume_AI_ENGG.pdf" },
+        { "copy": "Switch to light mode / Switch to dark mode", "type": "accessible theme-control label", "priority": "utility", "placement": "right", "visibility": "screen-reader label" }
       ]
     },
     "footer": {
@@ -85,18 +39,8 @@
       "desktop_placement": "Full-width bottom bar; technical focus at left and copyright at right.",
       "mobile_placement": "Stacked vertically.",
       "items": [
-        {
-          "copy": "AI systems · Retrieval · Developer tools",
-          "type": "descriptor",
-          "priority": "secondary",
-          "placement": "left"
-        },
-        {
-          "copy": "© 2026 Mallikarjun G D",
-          "type": "copyright",
-          "priority": "secondary",
-          "placement": "right"
-        }
+        { "copy": "AI systems · Retrieval · Developer tools", "type": "descriptor", "priority": "secondary", "placement": "left" },
+        { "copy": "© 2026 Mallikarjun G D", "type": "copyright", "priority": "secondary", "placement": "right" }
       ]
     }
   },
@@ -105,512 +49,146 @@
       "route": "/",
       "page": "Home",
       "metadata": {
-        "title": "Mallikarjun G D | AI Engineering, RAG & Developer Tools",
-        "description": "Portfolio of Mallikarjun G D, a GSoC 2026 Jenkins contributor building retrieval systems, AI evaluation pipelines, developer tools, and full-stack applications."
+        "title": "Mallikarjun G D | AI Engineer building RAG systems & developer tools",
+        "description": "Mallikarjun G D is a CS & Design student and Google Summer of Code 2026 contributor at Jenkins, building retrieval-augmented AI systems, LLM evaluation pipelines, and full-stack developer tools."
       },
       "sections": [
         {
           "id": "home",
           "name": "Hero",
-          "desktop_layout": "Two columns: primary positioning and actions on the left; current role and focus summary on the right.",
-          "mobile_layout": "Primary positioning first; current role and focus summary stacks below.",
+          "desktop_layout": "Primary positioning and actions aligned left over the full-width hero background.",
+          "mobile_layout": "Single-column narrative with wrapped actions below the supporting paragraph.",
           "items": [
-            {
-              "copy": "Mallikarjun G D · Bengaluru, India",
-              "type": "location line",
-              "priority": "secondary",
-              "placement": "left, above headline"
-            },
-            {
-              "copy": "I build AI systems and developer tools.",
-              "type": "H1",
-              "priority": "primary",
-              "placement": "left, dominant focal copy"
-            },
-            {
-              "copy": "Computer Science and Design student and GSoC 2026 contributor at Jenkins, working on retrieval systems, evaluation pipelines, and open-source tools for developers.",
-              "type": "supporting paragraph",
-              "priority": "primary",
-              "placement": "left, below headline"
-            },
-            {
-              "copy": "View projects",
-              "type": "primary CTA",
-              "priority": "primary",
-              "placement": "left, first action",
-              "action": "Scroll to #work"
-            },
-            {
-              "copy": "View résumé",
-              "type": "secondary CTA",
-              "priority": "secondary",
-              "placement": "left, beside primary CTA",
-              "action": "Open /resume.pdf"
-            },
-            {
-              "copy": "GitHub ↗",
-              "type": "text CTA",
-              "priority": "secondary",
-              "placement": "left, beside résumé CTA",
-              "action": "https://github.com/arjun-713"
-            },
-            {
-              "copy": "Current work",
-              "type": "index label",
-              "priority": "secondary",
-              "placement": "right, top of summary"
-            },
-            {
-              "copy": "Role",
-              "type": "index field label",
-              "priority": "secondary",
-              "placement": "right"
-            },
-            {
-              "copy": "GSoC 2026 Contributor",
-              "type": "index field value",
-              "priority": "primary",
-              "placement": "right, below Role"
-            },
-            {
-              "copy": "Community",
-              "type": "index field label",
-              "priority": "secondary",
-              "placement": "right"
-            },
-            {
-              "copy": "Jenkins",
-              "type": "index field value",
-              "priority": "primary",
-              "placement": "right, below Community"
-            },
-            {
-              "copy": "Focus",
-              "type": "index field label",
-              "priority": "secondary",
-              "placement": "right"
-            },
-            {
-              "copy": "RAG evaluation · GraphRAG · developer tooling",
-              "type": "index field value",
-              "priority": "primary",
-              "placement": "right, below Focus"
-            },
-            {
-              "copy": "Availability",
-              "type": "index field label",
-              "priority": "secondary",
-              "placement": "right"
-            },
-            {
-              "copy": "AI/ML and software engineering internships",
-              "type": "index field value",
-              "priority": "primary",
-              "placement": "right, below Availability"
-            }
+            { "copy": "Mallikarjun G D · Bengaluru, India", "type": "location line", "priority": "secondary", "placement": "left, above headline" },
+            { "copy": "I build AI systems that retrieve the right answer, not just an answer.", "type": "H1", "priority": "primary", "placement": "left, dominant focal copy" },
+            { "copy": "Second-year Computer Science and Design student, currently working as a Google Summer of Code contributor with Jenkins. I spend most of my time on retrieval, evaluation, and the parts of an AI system that decide whether it can actually be trusted.", "type": "supporting paragraph", "priority": "primary", "placement": "left, below headline" },
+            { "copy": "View projects", "type": "primary CTA", "priority": "primary", "placement": "left, first action", "action": "Scroll to #work" },
+            { "copy": "View résumé", "type": "secondary CTA", "priority": "secondary", "placement": "left, second action", "action": "Download /resume/Mallikarjun_GD_Resume_AI_ENGG.pdf" },
+            { "copy": "GitHub ↗", "type": "text CTA", "priority": "secondary", "placement": "left, third action", "action": "https://github.com/arjun-713" }
           ]
         },
         {
           "id": "proof-strip",
-          "name": "Quick proof",
-          "desktop_layout": "Horizontal evidence strip directly below the hero.",
-          "mobile_layout": "Horizontally scrollable evidence strip.",
+          "name": "Quick proof marquee",
+          "desktop_layout": "Full-width continuously moving horizontal strip below the hero.",
+          "mobile_layout": "Clipped horizontal marquee using the same repeated copy.",
           "items": [
-            {
-              "copy": "Google Summer of Code 2026",
-              "type": "proof point",
-              "priority": "primary",
-              "placement": "horizontal item 1"
-            },
-            {
-              "copy": "Jenkins open source",
-              "type": "proof point",
-              "priority": "primary",
-              "placement": "horizontal item 2"
-            },
-            {
-              "copy": "RAG evaluation in CI",
-              "type": "proof point",
-              "priority": "primary",
-              "placement": "horizontal item 3"
-            },
-            {
-              "copy": "Python · FastAPI · React",
-              "type": "proof point",
-              "priority": "secondary",
-              "placement": "horizontal item 4"
-            }
+            { "copy": "Google Summer of Code 2026 · Jenkins", "type": "proof point", "priority": "primary", "placement": "repeating marquee item 1" },
+            { "copy": "Open Source Contributor", "type": "proof point", "priority": "primary", "placement": "repeating marquee item 2" },
+            { "copy": "AI Engineering", "type": "proof point", "priority": "primary", "placement": "repeating marquee item 3" }
           ]
         },
         {
           "id": "work",
-          "name": "Selected projects",
-          "desktop_layout": "Section heading spans the top; each project is a two-column row with system visual at left and concise case-study summary at right.",
-          "mobile_layout": "System visual stacks above project copy.",
+          "name": "Projects",
+          "desktop_layout": "Two-by-two project grid; each entry places its cover at left and copy at right.",
+          "mobile_layout": "Single-column list with each cover above its copy.",
           "items": [
+            { "copy": "Projects", "type": "H2", "priority": "primary", "placement": "left, section header" },
+            { "copy": "01 — Selected work", "type": "section index", "priority": "secondary", "placement": "right, section header" },
             {
-              "copy": "Selected projects",
-              "type": "H2",
-              "priority": "primary",
-              "placement": "left, section header"
-            },
-            {
-              "copy": "Open-source and independent work in retrieval, evaluation, and applied AI.",
-              "type": "section descriptor",
-              "priority": "secondary",
-              "placement": "right, section header"
-            },
-            {
-              "copy": "01 / Open source · GSoC 2026",
-              "type": "project metadata",
-              "priority": "secondary",
-              "placement": "right column, above project title",
+              "copy": "01 · Voice RAG · In development", "type": "project metadata", "priority": "secondary", "placement": "project 1, above title",
               "children": [
-                {
-                  "copy": "Jenkins AI-Powered Chatbot",
-                  "type": "H3",
-                  "priority": "primary",
-                  "placement": "right column"
-                },
-                {
-                  "copy": "An AI assistant for finding and explaining Jenkins resources through natural-language questions.",
-                  "type": "project summary",
-                  "priority": "primary",
-                  "placement": "right column, below title"
-                },
-                {
-                  "copy": "My contribution: built a repeatable LLM-as-judge evaluation workflow in CI and am developing hybrid GraphRAG retrieval and build-log diagnosis tooling.",
-                  "type": "personal contribution",
-                  "priority": "primary",
-                  "placement": "right column, below summary"
-                },
-                {
-                  "copy": "Evidence: evaluation runs exceeded the 0.85 benchmark for faithfulness, answer relevancy, and contextual recall; contextual recall reached approximately 0.92.",
-                  "type": "verified evidence",
-                  "priority": "secondary",
-                  "placement": "right column, below contribution"
-                },
-                {
-                  "copy": "Python · FastAPI · FAISS · DeepEval · NetworkX · GitHub Actions · React",
-                  "type": "technology list",
-                  "priority": "secondary",
-                  "placement": "right column, below evidence"
-                },
-                {
-                  "copy": "View project details →",
-                  "type": "project CTA",
-                  "priority": "secondary",
-                  "placement": "right column, below technology list",
-                  "action": "Navigate to /projects#jenkins-ai-chatbot"
-                }
+                { "copy": "Friday", "type": "H3", "priority": "primary", "placement": "project 1" },
+                { "copy": "A voice assistant you can interrupt mid-sentence — it walks you through troubleshooting steps pulled from the actual product manuals, and shows where each answer comes from.", "type": "project description", "priority": "primary", "placement": "project 1" },
+                { "copy": "Built the full-duplex audio pipeline and a PDF parser that reads manuals directly, so the assistant retrieves from the real document instead of an OCR guess.", "type": "contribution", "priority": "secondary", "placement": "project 1" },
+                { "copy": "Next.js · FastAPI · Pydantic · PDF parsing · RAG", "type": "technology list", "priority": "secondary", "placement": "projects archive only" }
               ]
             },
             {
-              "copy": "02 / Independent project",
-              "type": "project metadata",
-              "priority": "secondary",
-              "placement": "right column, above project title",
+              "copy": "02 · Full-stack AI · Live", "type": "project metadata", "priority": "secondary", "placement": "project 2, above title",
               "children": [
-                {
-                  "copy": "DevDocsAI",
-                  "type": "H3",
-                  "priority": "primary",
-                  "placement": "right column"
-                },
-                {
-                  "copy": "A documentation assistant that indexes a public GitHub repository and returns grounded answers with source context.",
-                  "type": "project summary",
-                  "priority": "primary",
-                  "placement": "right column, below title"
-                },
-                {
-                  "copy": "Built an asynchronous repository crawler, document chunking and retrieval pipeline, FastAPI backend, and a Next.js interface with streamed responses.",
-                  "type": "personal contribution",
-                  "priority": "primary",
-                  "placement": "right column, below summary"
-                },
-                {
-                  "copy": "Python · FastAPI · LangChain · ChromaDB · Gemini embeddings · Next.js · SSE",
-                  "type": "technology list",
-                  "priority": "secondary",
-                  "placement": "right column, below contribution"
-                },
-                {
-                  "copy": "View project details →",
-                  "type": "project CTA",
-                  "priority": "secondary",
-                  "placement": "right column, below technology list",
-                  "action": "Navigate to /projects#devdocsai"
-                }
+                { "copy": "DevDocs AI", "type": "H3", "priority": "primary", "placement": "project 2" },
+                { "copy": "Point it at a GitHub repo and ask questions about the codebase. Answers stream in with citations back to the actual source files.", "type": "project description", "priority": "primary", "placement": "project 2" },
+                { "copy": "You can switch between repositories mid-conversation, and there's a live progress bar while a new one gets indexed.", "type": "contribution", "priority": "secondary", "placement": "project 2" },
+                { "copy": "Repository ↗", "type": "text CTA", "priority": "secondary", "placement": "project 2", "action": "https://github.com/arjun-713/DevDocs-AI" },
+                { "copy": "Live project ↗", "type": "text CTA", "priority": "secondary", "placement": "project 2", "action": "https://dev-docs-ai-kappa.vercel.app/" }
               ]
             },
             {
-              "copy": "03 / Independent project",
-              "type": "project metadata",
-              "priority": "secondary",
-              "placement": "right column, above project title",
+              "copy": "03 · Hackathon winner · 2026", "type": "project metadata", "priority": "secondary", "placement": "project 3, above title",
               "children": [
-                {
-                  "copy": "CryptoGuard",
-                  "type": "H3",
-                  "priority": "primary",
-                  "placement": "right column"
-                },
-                {
-                  "copy": "A risk-analysis application for inspecting suspicious cryptocurrency accounts, transactions, and broker activity.",
-                  "type": "project summary",
-                  "priority": "primary",
-                  "placement": "right column, below title"
-                },
-                {
-                  "copy": "Built the transaction-analysis workflow, machine-learning risk scoring API, data layer, and React dashboard.",
-                  "type": "personal contribution",
-                  "priority": "primary",
-                  "placement": "right column, below summary"
-                },
-                {
-                  "copy": "Python · Machine Learning · FastAPI · PostgreSQL · Docker · React",
-                  "type": "technology list",
-                  "priority": "secondary",
-                  "placement": "right column, below contribution"
-                },
-                {
-                  "copy": "View project details →",
-                  "type": "project CTA",
-                  "priority": "secondary",
-                  "placement": "right column, below technology list",
-                  "action": "Navigate to /projects#cryptoguard"
-                }
+                { "copy": "CryptoGuard", "type": "H3", "priority": "primary", "placement": "project 3" },
+                { "copy": "Flags suspicious Ethereum-style transactions and explains why, so a reviewer can decide whether to hold, monitor, or approve them.", "type": "project description", "priority": "primary", "placement": "project 3" },
+                { "copy": "Won the Web3 Security track and placed top 10 of 1,500 teams at Aegis Sandbox v2.0.", "type": "contribution", "priority": "secondary", "placement": "project 3" },
+                { "copy": "Repository ↗", "type": "text CTA", "priority": "secondary", "placement": "project 3", "action": "https://github.com/arjun-713/cryptoguard" },
+                { "copy": "Live project ↗", "type": "text CTA", "priority": "secondary", "placement": "project 3", "action": "https://cryptoguard-mauve.vercel.app/" }
               ]
             },
             {
-              "copy": "View project archive →",
-              "type": "text CTA",
-              "priority": "secondary",
-              "placement": "left, below project rows",
-              "action": "Navigate to /projects"
-            }
+              "copy": "04 · Developer workspace · Live", "type": "project metadata", "priority": "secondary", "placement": "project 4, above title",
+              "children": [
+                { "copy": "DevBoard", "type": "H3", "priority": "primary", "placement": "project 4" },
+                { "copy": "A Kanban board built around how developers actually plan and ship work.", "type": "project description", "priority": "primary", "placement": "project 4" },
+                { "copy": "JWT-based auth and drag-and-drop boards, deployed live so you can click through it instead of taking my word for it.", "type": "contribution", "priority": "secondary", "placement": "project 4" },
+                { "copy": "Repository ↗", "type": "text CTA", "priority": "secondary", "placement": "project 4", "action": "https://github.com/arjun-713/devBoard" },
+                { "copy": "Live project ↗", "type": "text CTA", "priority": "secondary", "placement": "project 4", "action": "https://dev-board-henna.vercel.app/" }
+              ]
+            },
+            { "copy": "View all projects →", "type": "text CTA", "priority": "secondary", "placement": "below project grid", "action": "Navigate to /projects" }
           ]
         },
         {
           "id": "experience",
-          "name": "Open-source experience",
-          "desktop_layout": "Framed section with a role summary followed by three evidence panels.",
-          "mobile_layout": "Role summary and evidence panels stack vertically.",
+          "name": "Experience",
+          "desktop_layout": "Framed section with heading and divider; contribution narrative at left, GSoC × Jenkins logo lockup and repository button at right, earlier-contributions row below.",
+          "mobile_layout": "Narrative, logo lockup, repository button, and earlier-contributions copy stack vertically.",
           "items": [
-            {
-              "copy": "Open-source experience",
-              "type": "H2",
-              "priority": "primary",
-              "placement": "left, section header"
-            },
-            {
-              "copy": "Current role and verified contributions.",
-              "type": "section descriptor",
-              "priority": "secondary",
-              "placement": "right, section header"
-            },
-            {
-              "copy": "May 2026—Present",
-              "type": "period",
-              "priority": "secondary",
-              "placement": "left, above role title"
-            },
-            {
-              "copy": "Google Summer of Code Contributor · Jenkins",
-              "type": "H3",
-              "priority": "primary",
-              "placement": "left, experience lead"
-            },
-            {
-              "copy": "Contributing to the Jenkins resources AI chatbot, which helps users retrieve and understand documentation, plugin information, and other Jenkins resources through natural-language questions.",
-              "type": "experience summary",
-              "priority": "primary",
-              "placement": "center, experience lead"
-            },
-            {
-              "copy": "Scope",
-              "type": "evidence panel title",
-              "priority": "primary",
-              "placement": "left evidence panel"
-            },
-            {
-              "copy": "Retrieval quality, LLM evaluation, provider integration, GraphRAG, build-log analysis, and user-facing plugin workflows.",
-              "type": "evidence panel body",
-              "priority": "secondary",
-              "placement": "left evidence panel"
-            },
-            {
-              "copy": "Delivered",
-              "type": "evidence panel title",
-              "priority": "primary",
-              "placement": "center evidence panel"
-            },
-            {
-              "copy": "A reproducible LLM-as-judge evaluation pipeline in GitHub Actions, retrieval reliability improvements, and reviewable log-sanitization workflows.",
-              "type": "evidence panel body",
-              "priority": "secondary",
-              "placement": "center evidence panel"
-            },
-            {
-              "copy": "Current work",
-              "type": "evidence panel title",
-              "priority": "primary",
-              "placement": "right evidence panel"
-            },
-            {
-              "copy": "Hybrid GraphRAG retrieval for relationship-heavy Jenkins questions and focused build-failure diagnosis from sanitized logs.",
-              "type": "evidence panel body",
-              "priority": "secondary",
-              "placement": "right evidence panel"
-            },
-            {
-              "copy": "Earlier Jenkins contributions",
-              "type": "supporting label",
-              "priority": "secondary",
-              "placement": "below evidence panels"
-            },
-            {
-              "copy": "Fixed setup and frontend crashes and improved contributor documentation through merged pull requests before the GSoC coding period.",
-              "type": "supporting evidence",
-              "priority": "secondary",
-              "placement": "below supporting label"
-            }
+            { "copy": "Experience", "type": "H2", "priority": "primary", "placement": "left, section header" },
+            { "copy": "May 2026 — Present", "type": "date", "priority": "secondary", "placement": "left, above experience title" },
+            { "copy": "Google Summer of Code Contributor", "type": "H3", "priority": "primary", "placement": "left, two-line blue title" },
+            { "copy": "Jenkins", "type": "organization", "priority": "primary", "placement": "left, below title" },
+            { "copy": "Working on Jenkins' AI-powered resources chatbot — the plugin that lets users ask plain-language questions and get answers about docs, plugins, and other Jenkins resources instead of digging through pages manually.", "type": "experience summary", "priority": "primary", "placement": "left, below organization" },
+            { "copy": "Google Summer of Code × Jenkins", "type": "logo lockup accessible label", "priority": "supporting", "placement": "right" },
+            { "copy": "resources-ai-chatbot-plugin ↗", "type": "repository CTA", "priority": "secondary", "placement": "right, below logo lockup", "action": "https://github.com/jenkinsci/resources-ai-chatbot-plugin" },
+            { "copy": "Earlier contributions", "type": "evidence label", "priority": "secondary", "placement": "bottom row, left" },
+            { "copy": "Before the coding period started, fixed setup and frontend crashes and cleaned up the contributor documentation, all through merged pull requests.", "type": "evidence body", "priority": "secondary", "placement": "bottom row, right" }
           ]
         },
         {
           "id": "skills",
           "name": "Technical skills",
-          "desktop_layout": "Four equal columns below the section heading.",
-          "mobile_layout": "Four stacked skill groups.",
+          "desktop_layout": "Four equal bordered columns beneath the section heading.",
+          "mobile_layout": "Four skill groups stacked vertically.",
           "items": [
-            {
-              "copy": "Technical skills",
-              "type": "H2",
-              "priority": "primary",
-              "placement": "left, section header"
-            },
-            {
-              "copy": "Tools used in projects, grouped by the work they support.",
-              "type": "section descriptor",
-              "priority": "secondary",
-              "placement": "right, section header"
-            },
-            {
-              "copy": "01 / Retrieval & evaluation / RAG, hybrid retrieval, reranking, GraphRAG, FAISS, ChromaDB, DeepEval, LLM-as-judge.",
-              "type": "skill group",
-              "priority": "primary",
-              "placement": "column 1"
-            },
-            {
-              "copy": "02 / Backend & data / Python, FastAPI, PostgreSQL, REST APIs, asynchronous processing, data pipelines.",
-              "type": "skill group",
-              "priority": "primary",
-              "placement": "column 2"
-            },
-            {
-              "copy": "03 / Frontend / React, Next.js, TypeScript, streamed interfaces, component-based UI development.",
-              "type": "skill group",
-              "priority": "primary",
-              "placement": "column 3"
-            },
-            {
-              "copy": "04 / Infrastructure / Docker, GitHub Actions, Linux, CI/CD, Git, Jenkins development workflows.",
-              "type": "skill group",
-              "priority": "primary",
-              "placement": "column 4"
-            }
+            { "copy": "Technical skills", "type": "H2", "priority": "primary", "placement": "left, section header" },
+            { "copy": "03 — Working toolkit", "type": "section index", "priority": "secondary", "placement": "right, section header" },
+            { "copy": "01 / Programming / Python · TypeScript · JavaScript · SQL · C++ · Java", "type": "skill group", "priority": "primary", "placement": "column 1" },
+            { "copy": "02 / AI & LLM / LLM applications · RAG · LangChain · NetworkX · Vector search · LLM evaluation", "type": "skill group", "priority": "primary", "placement": "column 2" },
+            { "copy": "03 / APIs & data / FastAPI · REST APIs · PostgreSQL · MongoDB · FAISS · JSON", "type": "skill group", "priority": "primary", "placement": "column 3" },
+            { "copy": "04 / Infrastructure / Docker · GitHub Actions · Linux · CI/CD · Git · Jenkins workflows", "type": "skill group", "priority": "primary", "placement": "column 4" }
           ]
         },
         {
           "id": "about",
           "name": "About",
-          "desktop_layout": "Two columns: section heading at left and short background plus facts at right.",
-          "mobile_layout": "Heading stacks above background and facts.",
+          "desktop_layout": "Section heading and index at left; profile paragraph and education facts at right.",
+          "mobile_layout": "Heading stacks above profile paragraph and facts.",
           "items": [
-            {
-              "copy": "About",
-              "type": "H2",
-              "priority": "primary",
-              "placement": "left"
-            },
-            {
-              "copy": "I am a second-year B.E. Computer Science and Design student at Dayananda Sagar College of Engineering. Most of my work sits between applied AI and software engineering: retrieval systems, evaluation pipelines, developer tools, and full-stack interfaces.",
-              "type": "personal statement",
-              "priority": "primary",
-              "placement": "right"
-            },
-            {
-              "copy": "I prefer measurable evaluation, explicit technical trade-offs, and systems that are straightforward to inspect and test.",
-              "type": "working approach",
-              "priority": "secondary",
-              "placement": "right, below personal statement"
-            },
-            {
-              "copy": "Education",
-              "type": "fact label",
-              "priority": "secondary",
-              "placement": "right, first fact"
-            },
-            {
-              "copy": "B.E. Computer Science and Design · DSCE · 8.56/10 CGPA · 2024—2028",
-              "type": "fact value",
-              "priority": "secondary",
-              "placement": "right, below Education"
-            },
-            {
-              "copy": "Based in",
-              "type": "fact label",
-              "priority": "secondary",
-              "placement": "right, second fact"
-            },
-            {
-              "copy": "Bengaluru, India · IST (UTC +5:30)",
-              "type": "fact value",
-              "priority": "secondary",
-              "placement": "right, below Based in"
-            }
+            { "copy": "About", "type": "H2", "priority": "primary", "placement": "left" },
+            { "copy": "04 — Profile", "type": "section index", "priority": "secondary", "placement": "left, below heading" },
+            { "copy": "I'm a second-year B.E. Computer Science and Design student at Dayananda Sagar College of Engineering. Most of what I build sits somewhere between applied AI and plain software engineering — systems that retrieve the right thing, check whether they got it right, and hold up when someone other than me is using them.", "type": "personal statement", "priority": "primary", "placement": "right" },
+            { "copy": "Education", "type": "fact label", "priority": "secondary", "placement": "right, fact row 1" },
+            { "copy": "B.E. Computer Science and Design · DSCE", "type": "fact value", "priority": "primary", "placement": "right, fact row 1" },
+            { "copy": "CGPA", "type": "fact label", "priority": "secondary", "placement": "right, fact row 2" },
+            { "copy": "8.56 / 10", "type": "fact value", "priority": "primary", "placement": "right, fact row 2" },
+            { "copy": "Duration", "type": "fact label", "priority": "secondary", "placement": "right, fact row 3" },
+            { "copy": "Aug 2024 — May 2028", "type": "fact value", "priority": "primary", "placement": "right, fact row 3" },
+            { "copy": "Based in", "type": "fact label", "priority": "secondary", "placement": "right, fact row 4" },
+            { "copy": "Bengaluru, India · IST (UTC +5:30)", "type": "fact value", "priority": "primary", "placement": "right, fact row 4" }
           ]
         },
         {
           "id": "contact",
           "name": "Contact",
-          "desktop_layout": "Framed section with heading row above three full-width contact rows.",
-          "mobile_layout": "Heading stacks; each contact row uses a two-row label/value layout.",
+          "desktop_layout": "Framed section with heading and availability statement above three full-width contact rows.",
+          "mobile_layout": "Heading and availability stack; contact rows use compact label and value treatment.",
           "items": [
-            {
-              "copy": "Contact",
-              "type": "H2",
-              "priority": "primary",
-              "placement": "left, section header"
-            },
-            {
-              "copy": "Open to AI/ML and software engineering internships, open-source collaboration, and developer-tooling work.",
-              "type": "availability statement",
-              "priority": "secondary",
-              "placement": "right, section header"
-            },
-            {
-              "copy": "Email / mallik713arjun@gmail.com / ↗",
-              "type": "contact link",
-              "priority": "primary",
-              "placement": "contact row 1",
-              "action": "mailto:mallik713arjun@gmail.com"
-            },
-            {
-              "copy": "GitHub / github.com/arjun-713 / ↗",
-              "type": "contact link",
-              "priority": "primary",
-              "placement": "contact row 2",
-              "action": "https://github.com/arjun-713"
-            },
-            {
-              "copy": "LinkedIn / linkedin.com/in/mallikarjungd / ↗",
-              "type": "contact link",
-              "priority": "primary",
-              "placement": "contact row 3",
-              "action": "https://linkedin.com/in/mallikarjungd"
-            }
+            { "copy": "Contact", "type": "H2", "priority": "primary", "placement": "left, section header" },
+            { "copy": "Open to AI/ML and software engineering internships, open-source collaboration, and developer-tooling work.", "type": "availability statement", "priority": "secondary", "placement": "right, section header" },
+            { "copy": "Email / mallik713arjun@gmail.com / ↗", "type": "contact link", "priority": "primary", "placement": "contact row 1", "action": "mailto:mallik713arjun@gmail.com" },
+            { "copy": "GitHub / github.com/arjun-713 / ↗", "type": "contact link", "priority": "primary", "placement": "contact row 2", "action": "https://github.com/arjun-713" },
+            { "copy": "LinkedIn / linkedin.com/in/mallikarjungd / ↗", "type": "contact link", "priority": "primary", "placement": "contact row 3", "action": "https://linkedin.com/in/mallikarjungd" }
           ]
         }
       ]
@@ -620,209 +198,59 @@
       "page": "Projects archive",
       "metadata": {
         "title": "Projects | Mallikarjun G D",
-        "description": "Open-source and independent projects by Mallikarjun G D across RAG, AI evaluation, developer tooling, machine learning, and full-stack engineering."
+        "description": "Open-source and independent projects by Mallikarjun G D in retrieval-augmented generation, AI evaluation, and full-stack development."
       },
       "sections": [
         {
           "name": "Archive hero",
-          "desktop_layout": "Framed editorial hero; copy aligned left.",
-          "mobile_layout": "Same order with a narrower text measure.",
+          "desktop_layout": "Framed editorial hero aligned left.",
+          "mobile_layout": "Same order at a narrower text measure.",
           "items": [
-            {
-              "copy": "Projects",
-              "type": "overline",
-              "priority": "secondary",
-              "placement": "left, above headline"
-            },
-            {
-              "copy": "Selected engineering work.",
-              "type": "H1",
-              "priority": "primary",
-              "placement": "left"
-            },
-            {
-              "copy": "Open-source and independent projects in applied AI, developer tooling, and full-stack systems.",
-              "type": "supporting paragraph",
-              "priority": "secondary",
-              "placement": "left, below headline"
-            }
+            { "copy": "Projects", "type": "overline", "priority": "secondary", "placement": "left, above headline" },
+            { "copy": "Selected engineering work.", "type": "H1", "priority": "primary", "placement": "left" },
+            { "copy": "Open-source and independent projects in applied AI, developer tooling, and full-stack systems.", "type": "supporting paragraph", "priority": "secondary", "placement": "left, below headline" }
           ]
         },
         {
           "name": "Project archive entries",
-          "desktop_layout": "Each entry has a system visual at left and a structured project summary at right; rows are vertically stacked.",
-          "mobile_layout": "System visual stacks above copy for every entry.",
+          "desktop_layout": "Four vertically stacked entries with cover at left and complete project details at right.",
+          "mobile_layout": "Cover stacks above copy for each entry.",
           "items": [
-            {
-              "copy": "01 / Open source · GSoC 2026",
-              "type": "archive entry metadata",
-              "priority": "secondary",
-              "placement": "entry 1",
-              "children": [
-                {
-                  "copy": "Jenkins AI-Powered Chatbot",
-                  "type": "project title",
-                  "priority": "primary"
-                },
-                {
-                  "copy": "Problem: Jenkins information is distributed across documentation, plugin metadata, repositories, and community resources.",
-                  "type": "project problem",
-                  "priority": "primary"
-                },
-                {
-                  "copy": "Contribution: implemented CI-based RAG evaluation and worked on hybrid retrieval, provider support, log sanitization, and build-failure diagnosis.",
-                  "type": "personal contribution",
-                  "priority": "primary"
-                },
-                {
-                  "copy": "Evidence: faithfulness, answer relevancy, and contextual recall exceeded the 0.85 evaluation benchmark; contextual recall reached approximately 0.92.",
-                  "type": "verified evidence",
-                  "priority": "secondary"
-                },
-                {
-                  "copy": "Python · FastAPI · FAISS · DeepEval · NetworkX · Presidio · GitHub Actions · React",
-                  "type": "technology list",
-                  "priority": "secondary"
-                },
-                {
-                  "copy": "Active",
-                  "type": "project status",
-                  "priority": "secondary"
-                }
-              ]
-            },
-            {
-              "copy": "02 / Independent project",
-              "type": "archive entry metadata",
-              "priority": "secondary",
-              "placement": "entry 2",
-              "children": [
-                {
-                  "copy": "DevDocsAI",
-                  "type": "project title",
-                  "priority": "primary"
-                },
-                {
-                  "copy": "Problem: repository documentation is difficult to search when users do not know the exact file, term, or section containing an answer.",
-                  "type": "project problem",
-                  "priority": "primary"
-                },
-                {
-                  "copy": "Built: asynchronous repository crawling, document processing and retrieval, grounded answer generation, a FastAPI backend, and a streamed Next.js interface.",
-                  "type": "personal contribution",
-                  "priority": "primary"
-                },
-                {
-                  "copy": "Python · FastAPI · LangChain · ChromaDB · Gemini embeddings · Next.js · SSE",
-                  "type": "technology list",
-                  "priority": "secondary"
-                },
-                {
-                  "copy": "Complete project",
-                  "type": "project status",
-                  "priority": "secondary"
-                }
-              ]
-            },
-            {
-              "copy": "03 / Independent project",
-              "type": "archive entry metadata",
-              "priority": "secondary",
-              "placement": "entry 3",
-              "children": [
-                {
-                  "copy": "CryptoGuard",
-                  "type": "project title",
-                  "priority": "primary"
-                },
-                {
-                  "copy": "Problem: suspicious cryptocurrency activity is difficult to inspect when account, transaction, and broker risk signals are separated.",
-                  "type": "project problem",
-                  "priority": "primary"
-                },
-                {
-                  "copy": "Built: transaction analysis, machine-learning risk scoring, an API and database layer, and a dashboard for reviewing flagged activity.",
-                  "type": "personal contribution",
-                  "priority": "primary"
-                },
-                {
-                  "copy": "Python · Machine Learning · FastAPI · PostgreSQL · Docker · React",
-                  "type": "technology list",
-                  "priority": "secondary"
-                },
-                {
-                  "copy": "Prototype",
-                  "type": "project status",
-                  "priority": "secondary"
-                }
-              ]
-            }
+            { "copy": "Friday / Voice RAG · In development / A voice assistant you can interrupt mid-sentence — it walks you through troubleshooting steps pulled from the actual product manuals, and shows where each answer comes from. / Built the full-duplex audio pipeline and a PDF parser that reads manuals directly, so retrieval works off the real document instead of an OCR guess. / Next.js · FastAPI · Pydantic · PDF parsing · RAG / In progress", "type": "archive entry", "priority": "primary", "placement": "entry 1" },
+            { "copy": "DevDocs AI / Full-stack AI · Live / Point it at a GitHub repo and ask questions about the codebase — answers stream in with citations back to the source files. / You can switch between repositories mid-conversation, with a live progress bar while a new one gets indexed. / Next.js · FastAPI · ChromaDB · Gemini API · RAG · SSE / Complete project", "type": "archive entry", "priority": "primary", "placement": "entry 2" },
+            { "copy": "CryptoGuard / Hackathon winner · 2026 / Flags suspicious Ethereum-style transactions and explains why, so a reviewer can decide whether to hold, monitor, or approve them. / Won the Web3 Security track and placed top 10 of 1,500 teams at Aegis Sandbox v2.0. / React · Vite · Python · FastAPI · Gemini API · Vercel / Prototype", "type": "archive entry", "priority": "primary", "placement": "entry 3" },
+            { "copy": "DevBoard / Developer workspace · Live / A Kanban board built around how developers actually plan and ship work. / JWT-based auth and drag-and-drop boards, deployed live so you can click through it instead of taking my word for it. / React · TypeScript · Node.js · Express · MongoDB · GitHub Actions / Live", "type": "archive entry", "priority": "primary", "placement": "entry 4" }
           ]
         }
       ]
     },
     {
       "route": "/capabilities",
-      "page": "Technical skills",
+      "page": "Technical skills overview",
       "metadata": {
         "title": "Technical Skills | Mallikarjun G D",
         "description": "Technical skills used by Mallikarjun G D across RAG, AI evaluation, backend engineering, frontend development, databases, Docker, Linux, and CI/CD."
       },
       "sections": [
         {
-          "name": "Skills hero",
-          "desktop_layout": "Framed editorial hero; copy aligned left.",
-          "mobile_layout": "Same order with a narrower text measure.",
+          "name": "Capabilities hero",
+          "desktop_layout": "Framed editorial hero aligned left.",
+          "mobile_layout": "Same order at a narrower text measure.",
           "items": [
-            {
-              "copy": "Technical skills",
-              "type": "overline",
-              "priority": "secondary",
-              "placement": "left, above headline"
-            },
-            {
-              "copy": "Technologies used across my projects.",
-              "type": "H1",
-              "priority": "primary",
-              "placement": "left"
-            },
-            {
-              "copy": "Grouped by problem area so the stack is quick to scan.",
-              "type": "supporting paragraph",
-              "priority": "secondary",
-              "placement": "left, below headline"
-            }
+            { "copy": "Technical skills", "type": "overline", "priority": "secondary", "placement": "left, above headline" },
+            { "copy": "Technologies used across my projects.", "type": "H1", "priority": "primary", "placement": "left" },
+            { "copy": "Grouped by problem area so the stack is quick to scan.", "type": "supporting paragraph", "priority": "secondary", "placement": "left, below headline" }
           ]
         },
         {
-          "name": "Skills archive",
-          "desktop_layout": "Four-column grid.",
-          "mobile_layout": "Four stacked entries.",
+          "name": "Capabilities archive",
+          "desktop_layout": "Four-column capability grid.",
+          "mobile_layout": "Four stacked capability entries.",
           "items": [
-            {
-              "copy": "01 / Retrieval & evaluation / RAG pipelines, hybrid search, reranking, GraphRAG, embeddings, FAISS, ChromaDB, DeepEval, LLM-as-judge.",
-              "type": "skill entry",
-              "priority": "primary",
-              "placement": "column 1"
-            },
-            {
-              "copy": "02 / Backend & data / Python, FastAPI, REST APIs, asynchronous services, PostgreSQL, data processing, model and provider integration.",
-              "type": "skill entry",
-              "priority": "primary",
-              "placement": "column 2"
-            },
-            {
-              "copy": "03 / Frontend / React, Next.js, TypeScript, streamed responses, responsive interfaces, and developer-facing product workflows.",
-              "type": "skill entry",
-              "priority": "primary",
-              "placement": "column 3"
-            },
-            {
-              "copy": "04 / Infrastructure & open source / Docker, Linux, GitHub Actions, CI/CD, Git, Jenkins plugin workflows, testing, and contributor documentation.",
-              "type": "skill entry",
-              "priority": "primary",
-              "placement": "column 4"
-            }
+            { "copy": "01 / Retrieval & evaluation / RAG pipelines, hybrid search, reranking, GraphRAG, embeddings, FAISS, ChromaDB, DeepEval, LLM-as-judge.", "type": "capability entry", "priority": "primary", "placement": "column 1" },
+            { "copy": "02 / Backend & data / Python, FastAPI, REST APIs, asynchronous services, PostgreSQL, data processing, model and provider integration.", "type": "capability entry", "priority": "primary", "placement": "column 2" },
+            { "copy": "03 / Frontend / React, Next.js, TypeScript, streamed responses, responsive interfaces, and developer-facing product workflows.", "type": "capability entry", "priority": "primary", "placement": "column 3" },
+            { "copy": "04 / Infrastructure & open source / Docker, Linux, GitHub Actions, CI/CD, Git, Jenkins plugin workflows, testing, and contributor documentation.", "type": "capability entry", "priority": "primary", "placement": "column 4" }
           ]
         }
       ]

@@ -23,9 +23,9 @@ export const projects: Project[] = [
     meta: "Voice RAG · In development",
     name: "Friday",
     description:
-      "Voice-first troubleshooting assistant grounded in official manuals, with interruption handling and citation-backed diagnostic steps.",
+      "A voice assistant you can interrupt mid-sentence — it walks you through troubleshooting steps pulled from the actual product manuals, and shows where each answer comes from.",
     contribution:
-      "Full-duplex voice pipeline with native PDF parsing and retrieval-ready documentation.",
+      "Built the full-duplex audio pipeline and a PDF parser that reads manuals directly, so the assistant retrieves from the real document instead of an OCR guess.",
     tech: ["Next.js", "FastAPI", "Pydantic", "PDF parsing", "RAG"],
     pinned: true,
     previewClass: "preview-friday",
@@ -39,9 +39,9 @@ export const projects: Project[] = [
     meta: "Full-stack AI · Live",
     name: "DevDocs AI",
     description:
-      "Ask questions about any GitHub repository and receive source-grounded answers with citations.",
+      "Point it at a GitHub repo and ask questions about the codebase. Answers stream in with citations back to the actual source files.",
     contribution:
-      "Streaming answers, repository context switching, and ingestion progress for multi-repository conversations.",
+      "You can switch between repositories mid-conversation, and there's a live progress bar while a new one gets indexed.",
     tech: ["Next.js", "FastAPI", "ChromaDB", "Gemini API", "RAG", "SSE"],
     pinned: true,
     previewClass: "preview-docs",
@@ -57,9 +57,9 @@ export const projects: Project[] = [
     meta: "Hackathon winner · 2026",
     name: "CryptoGuard",
     description:
-      "Crypto-risk dashboard that explains suspicious Ethereum-style transactions and supports hold, monitor, or authorize decisions.",
+      "Flags suspicious Ethereum-style transactions and explains why, so a reviewer can decide whether to hold, monitor, or approve them.",
     contribution:
-      "Web3Sec Track Prize winner; placed in the top 10 of 1,500 teams at Sandbox v2.0.",
+      "Won the Web3 Security track and placed top 10 of 1,500 teams at Aegis Sandbox v2.0.",
     tech: ["React", "Vite", "Python", "FastAPI", "Gemini API", "Vercel"],
     pinned: true,
     previewClass: "preview-guard",
@@ -75,9 +75,9 @@ export const projects: Project[] = [
     meta: "Developer workspace · Live",
     name: "DevBoard",
     description:
-      "A developer-focused Kanban workspace for planning, shipping, and tracking engineering work.",
+      "A Kanban board built around how developers actually plan and ship work.",
     contribution:
-      "JWT authentication, drag-and-drop boards, and a demo-ready workflow for recruiter walkthroughs.",
+      "JWT-based auth and drag-and-drop boards, deployed live so you can click through it instead of taking my word for it.",
     tech: ["React", "TypeScript", "Node.js", "Express", "MongoDB", "GitHub Actions"],
     previewClass: "preview-devboard",
     cover: "/project-covers/DevBoard.png",
