@@ -12,7 +12,7 @@ export function ExperienceSection() {
           <p className="experience-date">May 2026 — Present</p>
           <h3 id="experience-title">Google Summer of<br />Code Contributor</h3>
           <p className="experience-organization">Jenkins</p>
-          <p className="experience-summary">Working on Jenkins&apos; AI-powered resources chatbot — the plugin that lets users ask plain-language questions and get answers about docs, plugins, and other Jenkins resources instead of digging through pages manually.</p>
+          <p className="experience-summary">Working on Jenkins&apos; AI-powered resources chatbot to add an LLM-as-a-Judge evaluation CI pipeline, GraphRAG for relational retrieval, a diagnosis agent to analyze Jenkins build failures, and third-party LLM provider integrations with the existing setup.</p>
         </div>
 
         <div className="experience-lockup">

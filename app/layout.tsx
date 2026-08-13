@@ -28,6 +28,10 @@ export const metadata: Metadata = {
     url: "/",
   },
   twitter: { card: "summary", title: "Mallikarjun G D | AI Engineer", description: site.description },
+  icons: {
+    icon: "/arjun713-favicon-dark.svg",
+    shortcut: "/arjun713-favicon-dark.svg",
+  },
 };
 
 const profileSchema = {

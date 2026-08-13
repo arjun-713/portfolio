@@ -6,6 +6,12 @@ type Theme = "dark" | "light";
 
 const storageKey = "portfolio-theme";
 
+function updateFavicon(theme: Theme) {
+  const href = theme === "light" ? "/arjun713-favicon-light.svg" : "/arjun713-favicon-dark.svg";
+  const links = document.querySelectorAll<HTMLLinkElement>('link[rel="icon"], link[rel="shortcut icon"]');
+  links.forEach((link) => { link.href = href; });
+}
+
 function PixelSun() {
   return (
     <svg aria-hidden="true" className="theme-icon" viewBox="0 0 24 24">
@@ -46,6 +52,7 @@ export function ThemeToggle() {
 
     setTheme(initialTheme);
     document.documentElement.dataset.theme = initialTheme;
+    updateFavicon(initialTheme);
   }, []);
 
   function toggleTheme() {
@@ -54,6 +61,7 @@ export function ThemeToggle() {
     setTheme(nextTheme);
     document.documentElement.dataset.theme = nextTheme;
     window.localStorage.setItem(storageKey, nextTheme);
+    updateFavicon(nextTheme);
   }
 
   return (

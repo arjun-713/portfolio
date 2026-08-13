@@ -19,6 +19,20 @@ export function ShaderBackground({ className }: { className?: string }) {
   useEffect(() => {
     const canvas = ref.current
     if (!canvas) return
+    const connection = (navigator as Navigator & {
+      connection?: { effectiveType?: string; saveData?: boolean }
+      deviceMemory?: number
+    }).connection
+    const deviceMemory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    const constrainedConnection = connection?.saveData || /(^|-)2g$/.test(connection?.effectiveType ?? "")
+    const constrainedDevice = (deviceMemory !== undefined && deviceMemory <= 2) ||
+      (deviceMemory !== undefined && deviceMemory <= 4 && navigator.hardwareConcurrency <= 2)
+    if (reducedMotion || constrainedConnection || constrainedDevice) {
+      canvas.dataset.renderMode = "static"
+      return
+    }
+    canvas.dataset.renderMode = "dynamic"
     const gl = canvas.getContext("webgl", { antialias: false })
     if (!gl) return
     const shader = (type: number, source: string) => {
@@ -42,7 +56,6 @@ export function ShaderBackground({ className }: { className?: string }) {
     gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0)
     const resolution = gl.getUniformLocation(program, "u_resolution")
     const time = gl.getUniformLocation(program, "u_time")
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
     let frame = 0
     let active = true
     let visible = true
@@ -54,7 +67,7 @@ export function ShaderBackground({ className }: { className?: string }) {
       if (!active) return
       if (!visible) return
       // A brief entrance gives the hero presence; a static field thereafter keeps the page responsive.
-      const shouldAnimate = !reducedMotion.matches && now - started < 450
+      const shouldAnimate = now - started < 450
       if (lastFrame && now - lastFrame < frameInterval) {
         if (shouldAnimate) frame = requestAnimationFrame(render)
         return
@@ -76,7 +89,7 @@ export function ShaderBackground({ className }: { className?: string }) {
     }
     const visibilityObserver = new IntersectionObserver(([entry]) => {
       visible = entry?.isIntersecting ?? true
-      if (visible && frame === 0 && !reducedMotion.matches && performance.now() - started < 450) frame = requestAnimationFrame(render)
+      if (visible && frame === 0 && performance.now() - started < 450) frame = requestAnimationFrame(render)
     })
     visibilityObserver.observe(canvas)
     frame = requestAnimationFrame(render)

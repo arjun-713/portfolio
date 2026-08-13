@@ -58,10 +58,9 @@ export default function BlogsPage() {
           <article className="blog-entry" key={post.href}>
             <p>{post.date}</p>
             <div>
-              <h2>{post.title}</h2>
+              <h2><a href={post.href} target="_blank" rel="noreferrer">{post.title}</a></h2>
               <p>{post.summary}</p>
             </div>
-            <a href={post.href} target="_blank" rel="noreferrer">Read on Jenkins ↗</a>
           </article>
         ))}
       </section>

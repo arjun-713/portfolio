@@ -7,7 +7,7 @@ export function AboutSection() {
         </div>
       </div>
       <div className="about-copy">
-        <p>I&apos;m a second-year B.E. Computer Science and Design student at Dayananda Sagar College of Engineering. Most of what I build sits somewhere between applied AI and plain software engineering — systems that retrieve the right thing, check whether they got it right, and hold up when someone other than me is using them.</p>
+        <p>I&apos;m a second-year B.E. Computer Science and Design student at Dayananda Sagar College of Engineering. I learn fast, build faster, and like turning new ideas into something real. New technology excites me, creativity keeps me curious, and I don&apos;t like leaving things half-finished.</p>
         <dl>
           <div><dt>Education</dt><dd>B.E. Computer Science and Design · DSCE</dd></div>
           <div><dt>CGPA</dt><dd className="education-facts"><strong>8.56 / 10</strong></dd></div>
